@@ -667,7 +667,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       var rows = inscrits_direct.filter(function (r) { return String(r.page).toUpperCase() !== 'TEST'; });
       var aujourdhui = rows.filter(function (r) { return String(r.horodatage).slice(0, 5) === a.jour; }).length;
       var hier = rows.filter(function (r) { var s = String(r.horodatage); return s.slice(0, 5) === h.jour && s.slice(6, 11) <= a.heure; }).length;
-      var depuis_veille_complete = h.jour !== '07/12';
+      var depuis_veille_complete = h.jour.slice(3) !== '12' || Number(h.jour.slice(0, 2)) >= 8;
       return { aujourdhui: aujourdhui, hier_meme_heure: depuis_veille_complete ? hier : null, heure: a.heure };
     }
   });
