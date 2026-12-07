@@ -35,6 +35,10 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .dash-skeleton { color: transparent !important; background: linear-gradient(90deg, #EEF1F6, #F7F8FB, #EEF1F6); background-size: 200% 100%; border-radius: 6px; animation: mw-sk 1.2s linear infinite; }
 @keyframes mw-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .mw-maj { display: inline-flex; align-items: center; gap: 6px; }
+.mw-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--color-border-line); font-size: 13px; font-weight: 600; color: #162A7A; }
+.mw-badge[hidden] { display: none; }
+.mw-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #15803D; box-shadow: 0 0 0 0 rgba(21, 128, 61, .5); animation: mw-pulse 2s infinite; }
+@keyframes mw-pulse { 0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, .45); } 70% { box-shadow: 0 0 0 8px rgba(21, 128, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); } }
 .mw-foot a { color: var(--color-fg-muted); }
 .mw-login { max-width: 400px; margin: 12vh auto; padding: 32px 28px; background: #fff; border: 1px solid var(--color-border-line); border-radius: 16px; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); display: flex; flex-direction: column; gap: 14px; }
 .mw-login-wm { margin: 0 0 6px; font-weight: 800; font-size: 24px; letter-spacing: -.02em; }
@@ -170,7 +174,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     <p class="ei-kicker ei-mono">Tableau de bord du lancement · Webinaire Ethic Invest</p>
     <h1 class="ei-title">Conférence en ligne du jeudi 10 décembre, 21 h (Paris)</h1>
     <p class="ei-lede"><b data-draw="kpi-val" data-kpi="inscrits" data-source="chiffres" data-field="valeur" data-where="id=inscrits">—</b> inscrits <span data-draw="jours"></span>, et un coût par inscrit <span data-draw="tendance" data-source="chiffres">—</span>.</p>
-    <p class="ei-meta ei-mono">« Comment investir dans l'immobilier au Maroc sans Ribâa » · Chiffres relevés le 07/12 vers 11 h (heure du Maroc) · Mis à jour par MorningWay</p>
+    <p class="ei-meta ei-mono">« Comment investir dans l'immobilier au Maroc sans Ribâa » · Tenu à jour par MorningWay</p>
   </header>
 
   <section id="chiffres">
@@ -1106,15 +1110,41 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       } catch (e) { console.error(el.dataset.draw, e); }
     });
   }
-  var token = null;
+  var token = null, majAuto = null, sourcesAuto = [], publieIso = null;
+  function appliquerAuto(a) {
+    if (!a || !a.maj || !a.sources || !a.sources.length) return;
+    Object.keys(a.datasets || {}).forEach(function (id) { if (a.datasets[id] && a.datasets[id].length) store[id] = { status: 'ok', data: a.datasets[id] }; });
+    if (a.chiffres && a.chiffres.length && store.chiffres && store.chiffres.status === 'ok') {
+      var rows = store.chiffres.data.map(function (r) { return Object.assign({}, r); });
+      a.chiffres.forEach(function (p) { var r = rows.find(function (x) { return x.id === p.id; }); if (r) { r.valeur = p.valeur; if (p.periode) r.periode = p.periode; } });
+      store.chiffres = { status: 'ok', data: rows };
+    }
+    majAuto = a.maj; sourcesAuto = a.sources;
+    badge();
+  }
+  function depuis(iso) {
+    var min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (min < 1) return 'à l’instant';
+    if (min < 60) return 'il y a ' + min + ' min';
+    var h = Math.floor(min / 60), m = min % 60;
+    return h < 48 ? 'il y a ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '') : 'il y a ' + Math.round(h / 24) + ' jours';
+  }
+  function badge() {
+    var b = document.getElementById('mw-badge'); if (!b) return;
+    var iso = majAuto || publieIso; if (!iso) return;
+    b.hidden = false;
+    b.querySelector('.mw-badge-txt').textContent = 'Mis à jour ' + depuis(iso) + (majAuto && sourcesAuto.length ? ' (' + sourcesAuto.join(' et ') + ')' : '')
+      + (store.inscrits_direct && store.inscrits_direct.status === 'ok' ? ' · inscrits en direct' : '');
+  }
   function chargerDirect() {
     if (!token || !LIVE_URL) { store.inscrits_direct = { status: 'error' }; dessiner(); return; }
     fetch(LIVE_URL + '?t=' + token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.values) throw new Error(j.result || j.error || 'refusé');
+      if (j.auto) appliquerAuto(j.auto);
       var out = loaders.inscrits_direct.fn({ answer: j });
       store.inscrits_direct = { status: 'ok', data: out.rows };
     }).catch(function (e) { console.warn('direct', e); if (!store.inscrits_direct || store.inscrits_direct.status !== 'ok') store.inscrits_direct = { status: 'error' }; })
-      .then(dessiner);
+      .then(function () { dessiner(); badge(); });
   }
 
   // Connexion : le mot de passe déverrouille la clé des données (rien n'est vérifié côté serveur).
@@ -1135,6 +1165,10 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     root.replaceChildren();
     Object.keys(bundle.datasets).forEach(function (id) { store[id] = { status: 'ok', data: bundle.datasets[id] }; });
     store.inscrits_direct = { status: 'loading' };
+    var bar = document.createElement('div'); bar.className = 'mw-badge'; bar.id = 'mw-badge'; bar.hidden = true;
+    bar.innerHTML = '<span class="mw-badge-dot"></span><span class="mw-badge-txt"></span>';
+    root.appendChild(bar);
+    publieIso = bundle.publieIso || null;
     root.appendChild(document.getElementById('mw-page').content.cloneNode(true));
     var s = root.querySelector('script'); var code = s.textContent; s.remove();
     (new Function(code))();
@@ -1144,6 +1178,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     chargerDirect();
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(dessiner, 200); });
     setInterval(dessiner, 300000);
+    badge(); setInterval(badge, 30000);
   }
   function deverrouiller(ident, mdp) {
     return fetch('acces.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (acces) {
