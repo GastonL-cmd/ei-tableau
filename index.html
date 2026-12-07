@@ -35,11 +35,26 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .dash-skeleton { color: transparent !important; background: linear-gradient(90deg, #EEF1F6, #F7F8FB, #EEF1F6); background-size: 200% 100%; border-radius: 6px; animation: mw-sk 1.2s linear infinite; }
 @keyframes mw-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .mw-maj { display: inline-flex; align-items: center; gap: 6px; }
+.mw-foot a { color: var(--color-fg-muted); }
+.mw-login { max-width: 400px; margin: 12vh auto; padding: 32px 28px; background: #fff; border: 1px solid var(--color-border-line); border-radius: 16px; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); display: flex; flex-direction: column; gap: 14px; }
+.mw-login-wm { margin: 0 0 6px; font-weight: 800; font-size: 24px; letter-spacing: -.02em; }
+.mw-login-wm span:first-child { color: #2446C6; }
+.mw-login-wm span:last-child { color: #F59E0B; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.mw-login h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; color: #162A7A; }
+.mw-login-sub, .mw-login-foot { margin: 0; color: var(--color-fg-muted); font-size: 14px; }
+.mw-login-foot { font-size: 12px; text-align: center; }
+.mw-login label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.mw-login input:not([type=checkbox]) { font: inherit; font-size: 16px; font-weight: 400; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; outline: none; }
+.mw-login input:focus { border-color: #2446C6; box-shadow: 0 0 0 3px rgba(36, 70, 198, .15); }
+.mw-login .mw-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; color: var(--color-fg-muted); }
+.mw-login button { font: inherit; font-weight: 700; font-size: 15px; padding: 12px; border: 0; border-radius: 10px; background: #2446C6; color: #fff; cursor: pointer; }
+.mw-login button:disabled { opacity: .6; cursor: default; }
+.mw-login-err { margin: 0; min-height: 18px; color: var(--color-bad); font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="mw-wrap" id="mw-root"></div>
-<div class="mw-foot" id="mw-foot" hidden><span>Tableau de bord conçu et tenu à jour par <b>MorningWay</b> pour Ethic Invest · document confidentiel</span><span id="mw-maj"></span></div>
+<div class="mw-foot" id="mw-foot" hidden><span>Tableau de bord conçu et tenu à jour par <b>MorningWay</b> pour Ethic Invest · document confidentiel</span><span><span id="mw-maj"></span> · <a href="#" id="mw-sortir">Se déconnecter</a></span></div>
 <template id="mw-page"><style>
 .ei { display: flex; flex-direction: column; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
 .ei-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -1102,19 +1117,22 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       .then(dessiner);
   }
 
-  var m = /[#&]k=([A-Za-z0-9_-]+)/.exec(location.hash);
-  if (!m) { gate('Lien incomplet', 'Ouvre le lien complet envoyé par MorningWay.'); return; }
-  var cle = b64u(m[1]);
-  Promise.all([
-    fetch('data.enc', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('données'); return r.arrayBuffer(); }),
-    crypto.subtle.importKey('raw', cle, 'AES-GCM', false, ['decrypt']),
-    crypto.subtle.digest('SHA-256', new TextEncoder().encode('live:' + m[1]))
-  ]).then(function (res) {
-    token = hex(res[2]).slice(0, 32);
-    var buf = new Uint8Array(res[0]);
-    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, res[1], buf.slice(12));
-  }).then(function (plain) {
-    var bundle = JSON.parse(new TextDecoder().decode(plain));
+  // Connexion : le mot de passe déverrouille la clé des données (rien n'est vérifié côté serveur).
+  var MEMO = 'mw_ei_acces';
+  function u8b64u(a) { var s = ''; a = new Uint8Array(a); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function ouvrir(cleB64) {
+    return Promise.all([
+      fetch('data.enc', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('données'); return r.arrayBuffer(); }),
+      crypto.subtle.importKey('raw', b64u(cleB64), 'AES-GCM', false, ['decrypt']),
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode('live:' + cleB64))
+    ]).then(function (res) {
+      token = hex(res[2]).slice(0, 32);
+      var buf = new Uint8Array(res[0]);
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, res[1], buf.slice(12));
+    }).then(function (plain) { afficher(JSON.parse(new TextDecoder().decode(plain))); });
+  }
+  function afficher(bundle) {
+    root.replaceChildren();
     Object.keys(bundle.datasets).forEach(function (id) { store[id] = { status: 'ok', data: bundle.datasets[id] }; });
     store.inscrits_direct = { status: 'loading' };
     root.appendChild(document.getElementById('mw-page').content.cloneNode(true));
@@ -1126,10 +1144,59 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     chargerDirect();
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(dessiner, 200); });
     setInterval(dessiner, 300000);
-  }).catch(function (e) {
-    console.error(e);
-    gate('Lien non valide', 'Ce lien ne permet pas d’ouvrir le tableau de bord. Demande le lien à jour à MorningWay.');
+  }
+  function deverrouiller(ident, mdp) {
+    return fetch('acces.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (acces) {
+      var a = acces.comptes[String(ident).trim().toLowerCase()];
+      if (!a) throw new Error('identifiant');
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64u(a.sel), iterations: a.iterations, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (k) {
+        var w = b64u(a.cle);
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: w.slice(0, 12) }, k, w.slice(12));
+      }).then(function (cle) { return u8b64u(cle); });
+    });
+  }
+  function connexion(msg) {
+    document.getElementById('mw-foot').hidden = true;
+    root.innerHTML = '<form class="mw-login" autocomplete="on">' +
+      '<p class="mw-login-wm"><span>Morning</span><span>Way</span></p>' +
+      '<h1>Espace client · Ethic Invest</h1><p class="mw-login-sub">Tableau de bord du lancement du webinaire.</p>' +
+      '<label>Identifiant<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' +
+      '<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>' +
+      '<label class="mw-check"><input name="memo" type="checkbox" checked> Se souvenir de moi sur cet appareil</label>' +
+      '<p class="mw-login-err" role="alert"></p>' +
+      '<button type="submit">Se connecter</button>' +
+      '<p class="mw-login-foot">Accès réservé. Un souci ? Contacte MorningWay.</p></form>';
+    var f = root.querySelector('form'), err = f.querySelector('.mw-login-err'), btn = f.querySelector('button');
+    if (msg) err.textContent = msg;
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Connexion…';
+      deverrouiller(f.username.value, f.password.value).then(function (cle) {
+        try { (f.memo.checked ? localStorage : sessionStorage).setItem(MEMO, cle); } catch (e) {}
+        return ouvrir(cle);
+      }).catch(function (e) {
+        console.warn(e);
+        btn.disabled = false; btn.textContent = 'Se connecter';
+        err.textContent = 'Identifiant ou mot de passe incorrect.';
+      });
+    });
+  }
+  document.getElementById('mw-sortir').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    try { localStorage.removeItem(MEMO); sessionStorage.removeItem(MEMO); } catch (e) {}
+    location.reload();
   });
+  if (!window.crypto || !crypto.subtle) { gate('Connexion sécurisée requise', 'Ouvre l’adresse en https://ei.morningway.fr'); return; }
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  var memo = null;
+  try { memo = localStorage.getItem(MEMO) || sessionStorage.getItem(MEMO); } catch (e) {}
+  if (memo) ouvrir(memo).catch(function () {
+    try { localStorage.removeItem(MEMO); sessionStorage.removeItem(MEMO); } catch (e) {}
+    connexion('Ton accès a changé : reconnecte-toi.');
+  });
+  else connexion();
 })();
 </script>
 </body>
