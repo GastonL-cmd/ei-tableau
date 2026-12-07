@@ -47,6 +47,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .mw-login h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; color: #162A7A; }
 .mw-login-sub, .mw-login-foot { margin: 0; color: var(--color-fg-muted); font-size: 14px; }
 .mw-login-foot { font-size: 12px; text-align: center; }
+.mw-login-foot a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .mw-login label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
 .mw-login input:not([type=checkbox]) { font: inherit; font-size: 16px; font-weight: 400; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; outline: none; }
 .mw-login input:focus { border-color: #2446C6; box-shadow: 0 0 0 3px rgba(36, 70, 198, .15); }
@@ -1122,6 +1123,19 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     majAuto = a.maj; sourcesAuto = a.sources;
     badge();
   }
+  // Total des inscrits en direct : base du CRM (posée par MorningWay dans la feuille) + inscrits arrivés depuis par le flux.
+  function totalDirect(j) {
+    var b = j.auto && j.auto.base; if (!b || !b.total || !store.chiffres || store.chiffres.status !== 'ok') return;
+    var lignes = (j.values || []).slice(1);
+    var eu = lignes.filter(function (r) { return r.indexOf('Europe') !== -1; }).length;
+    var maintenant = new Date().toLocaleString('fr-FR', { timeZone: 'UTC', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(' ', ', ').replace(':', ' h ');
+    var rows = store.chiffres.data.map(function (r) { return Object.assign({}, r); });
+    rows.forEach(function (r) {
+      if (r.id === 'inscrits') { r.valeur = b.total + lignes.length; r.periode = 'en direct, au ' + maintenant + ' (Maroc), tests exclus'; }
+      if (r.id === 'europe' && b.europe) { r.valeur = b.europe + eu; r.periode = 'en direct, au ' + maintenant + ' (Maroc)'; }
+    });
+    store.chiffres = { status: 'ok', data: rows };
+  }
   function depuis(iso) {
     var min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
     if (min < 1) return 'à l’instant';
@@ -1141,6 +1155,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     fetch(LIVE_URL + '?t=' + token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.values) throw new Error(j.result || j.error || 'refusé');
       if (j.auto) appliquerAuto(j.auto);
+      totalDirect(j);
       var out = loaders.inscrits_direct.fn({ answer: j });
       store.inscrits_direct = { status: 'ok', data: out.rows };
     }).catch(function (e) { console.warn('direct', e); if (!store.inscrits_direct || store.inscrits_direct.status !== 'ok') store.inscrits_direct = { status: 'error' }; })
@@ -1202,7 +1217,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       '<label class="mw-check"><input name="memo" type="checkbox" checked> Se souvenir de moi sur cet appareil</label>' +
       '<p class="mw-login-err" role="alert"></p>' +
       '<button type="submit">Se connecter</button>' +
-      '<p class="mw-login-foot">Accès réservé. Un souci ? Contacte MorningWay.</p></form>';
+      '<p class="mw-login-foot">Accès réservé. Un souci ? <a href="https://wa.me/33658039475?text=Salut%20Gaston%2C%20pour%20info%2C%20je%20n%27arrive%20pas%20%C3%A0%20me%20connecter%20sur%20mon%20dashboard%20MorningWay%20%3A%20https%3A%2F%2Fei.morningway.fr" target="_blank" rel="noopener">Écris à Gaston sur WhatsApp</a></p></form>';
     var f = root.querySelector('form'), err = f.querySelector('.mw-login-err'), btn = f.querySelector('button');
     if (msg) err.textContent = msg;
     f.addEventListener('submit', function (ev) {
