@@ -37,6 +37,8 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .mw-maj { display: inline-flex; align-items: center; gap: 6px; }
 .mw-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--color-border-line); font-size: 13px; font-weight: 600; color: #162A7A; }
 .mw-badge[hidden] { display: none; }
+.mw-badge-alerte { color: #9A3412; border-color: #FDBA74; background: #FFF7ED; }
+.mw-badge-alerte .mw-badge-dot { background: #EA580C; }
 .mw-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #15803D; box-shadow: 0 0 0 0 rgba(21, 128, 61, .5); animation: mw-pulse 2s infinite; }
 @keyframes mw-pulse { 0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, .45); } 70% { box-shadow: 0 0 0 8px rgba(21, 128, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); } }
 .mw-foot a { color: var(--color-fg-muted); }
@@ -1111,7 +1113,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       } catch (e) { console.error(el.dataset.draw, e); }
     });
   }
-  var token = null, majAuto = null, sourcesAuto = [], publieIso = null;
+  var token = null, majAuto = null, sourcesAuto = [], perimesAuto = [], publieIso = null;
   function appliquerAuto(a) {
     if (!a || !a.maj || !a.sources || !a.sources.length) return;
     Object.keys(a.datasets || {}).forEach(function (id) { if (a.datasets[id] && a.datasets[id].length) store[id] = { status: 'ok', data: a.datasets[id] }; });
@@ -1120,7 +1122,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       a.chiffres.forEach(function (p) { var r = rows.find(function (x) { return x.id === p.id; }); if (r) { r.valeur = p.valeur; if (p.periode) r.periode = p.periode; } });
       store.chiffres = { status: 'ok', data: rows };
     }
-    majAuto = a.maj; sourcesAuto = a.sources;
+    majAuto = a.maj; sourcesAuto = a.sources; perimesAuto = a.perimes || [];
     badge();
   }
   // Total des inscrits en direct : base du CRM (posée par MorningWay dans la feuille) + inscrits arrivés depuis par le flux.
@@ -1136,6 +1138,21 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     });
     store.chiffres = { status: 'ok', data: rows };
   }
+  // Calendrier : un envoi « Programmé » dont l'heure est passée passe en « Fait » tout seul.
+  // Heure lue dans « quand » (ex. « 20 h 55 », « 9 h 15 (Maroc) ») : heure de Paris sauf mention « Maroc ».
+  function calendrierAuto() {
+    var c = store.calendrier; if (!c || c.status !== 'ok') return;
+    var change = false;
+    var rows = c.data.map(function (r) {
+      if (r.statut !== 'Programmé') return r;
+      var m = /(\d{1,2})\s*h\s*(\d{2})?/.exec(r.quand || ''); if (!m || !r.jour) return r;
+      var hiver = 1, decal = /maroc/i.test(r.quand) ? 0 : hiver;
+      var t = Date.parse(r.jour + 'T00:00:00Z') + ((+m[1] - decal) * 60 + (+(m[2] || 0))) * 60000;
+      if (Date.now() < t + 5 * 60000) return r;
+      change = true; return Object.assign({}, r, { statut: 'Fait' });
+    });
+    if (change) { store.calendrier = { status: 'ok', data: rows }; dessiner(); }
+  }
   function depuis(iso) {
     var min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
     if (min < 1) return 'à l’instant';
@@ -1147,8 +1164,11 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     var b = document.getElementById('mw-badge'); if (!b) return;
     var iso = majAuto || publieIso; if (!iso) return;
     b.hidden = false;
-    b.querySelector('.mw-badge-txt').textContent = 'Mis à jour ' + depuis(iso) + (majAuto && sourcesAuto.length ? ' (' + sourcesAuto.join(' et ') + ', toutes les heures)' : '')
-      + (store.inscrits_direct && store.inscrits_direct.status === 'ok' ? ' · inscrits GHL en direct' : '');
+    var frais = sourcesAuto.filter(function (s) { return !perimesAuto.some(function (p) { return p.source === s; }); });
+    b.querySelector('.mw-badge-txt').textContent = 'Mis à jour ' + depuis(iso) + (majAuto && frais.length ? ' (' + frais.join(', ').replace(/, ([^,]*)$/, ' et $1') + ', toutes les heures)' : '')
+      + (store.inscrits_direct && store.inscrits_direct.status === 'ok' ? ' · inscrits GHL en direct' : '')
+      + perimesAuto.map(function (p) { return ' · ⚠ ' + p.source + ' ne répond pas : chiffres du ' + p.depuis.replace(' ', ' à ').replace(':', ' h ') + ' (Maroc)'; }).join('');
+    b.classList.toggle('mw-badge-alerte', perimesAuto.length > 0);
   }
   function chargerDirect() {
     if (!token || !LIVE_URL) { store.inscrits_direct = { status: 'error' }; dessiner(); return; }
@@ -1180,6 +1200,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     root.replaceChildren();
     Object.keys(bundle.datasets).forEach(function (id) { store[id] = { status: 'ok', data: bundle.datasets[id] }; });
     store.inscrits_direct = { status: 'loading' };
+    calendrierAuto(); setInterval(function () { calendrierAuto(); }, 60000);
     var bar = document.createElement('div'); bar.className = 'mw-badge'; bar.id = 'mw-badge'; bar.hidden = true;
     bar.innerHTML = '<span class="mw-badge-dot"></span><span class="mw-badge-txt"></span>';
     root.appendChild(bar);
