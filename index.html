@@ -292,6 +292,12 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     </div>
   </section>
 
+  <section id="partenaire-zoe">
+    <h2 class="ei-h2">Partenaire : Zoé Deboodt<span class="ei-period">.</span></h2>
+    <p class="ei-sub">Inscrits venus de la page de Zoé (zoe.ethic-invest.co), comptés dans le CRM, puis ce qu'ils font sur sa page. Google Analytics ne tourne sur cette page que depuis le 08/12 en fin d'après-midi : avant, il n'y a pas de mesure (ce n'est pas un zéro).</p>
+    <div class="ei-card"><div data-draw="zoe" data-source="zoe_crm"></div></div>
+  </section>
+
   <section id="pubs" data-vue="agence">
     <h2 class="ei-h2">Publicité : le coût par inscrit baisse au fil des réglages<span class="ei-period">.</span></h2>
     <p class="ei-sub">Par audience et par jour (* : 07/12 au matin seulement). La page Europe est en ligne depuis le soir du 04/12. Depuis le 07/12 midi, les pubs des villas Marrakech sont en pause jusqu'au 11/12 pour concentrer le budget sur le webinaire.</p>
@@ -994,6 +1000,36 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
         document.createTextNode(' inscrits avec téléphone.'));
       el.append(li);
     });
+  });
+
+  dash.draw('zoe', function (el) {
+    var c = dash.data('zoe_crm'), g = dash.data('zoe_ga4');
+    skel(el, c.status);
+    el.replaceChildren();
+    var rc = c.status === 'ok' && c.data && c.data[0], rg = g.status === 'ok' && g.data && g.data[0];
+    if (!rc && !rg) { pending(el, 'Chiffres en cours de relevé (mise à jour automatique toutes les heures).'); return; }
+    var grille = document.createElement('div');
+    grille.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;';
+    function carte(label, valeur, note) {
+      var d = document.createElement('div');
+      var l = document.createElement('p'); l.className = 'ei-label ei-mono'; l.textContent = label;
+      var v = document.createElement('p'); v.className = 'ei-big'; v.textContent = valeur;
+      var n = document.createElement('p'); n.className = 'ei-when'; n.textContent = note;
+      d.append(l, v, n); grille.append(d);
+    }
+    carte('Inscrits venus de Zoé', rc ? fmt(rc.inscrits) : '—', rc ? 'CRM, au ' + rc.au : 'CRM : relevé en attente');
+    // Tout à zéro = Google Analytics n'a encore rien remonté (mesure posée le 08/12 en fin d'après-midi) : on n'affiche pas un faux zéro.
+    if (rg && !Number(rg.visiteurs) && !Number(rg.clics_whatsapp) && !Number(rg.clics_agenda)) rg = null;
+    var dep = rg ? 'depuis le ' + rg.depuis + ' (Google Analytics)' : 'pas encore de mesure : Google Analytics posé le 08/12 en fin de journée';
+    carte('Visiteurs de sa page', rg ? fmt(rg.visiteurs) : '—', dep);
+    carte('Clics groupe VIP WhatsApp', rg ? fmt(rg.clics_whatsapp) : '—', dep);
+    carte('Clics agenda', rg ? fmt(rg.clics_agenda) : '—', dep);
+    el.append(grille);
+    if (rc && rc.etiquettes) {
+      var p = document.createElement('p'); p.className = 'ei-note'; p.style.marginTop = '12px';
+      p.textContent = 'Étiquettes CRM comptées : ' + rc.etiquettes + '.';
+      el.append(p);
+    }
   });
 
   dash.calc('pages_taux', {
