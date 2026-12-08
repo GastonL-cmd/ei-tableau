@@ -63,6 +63,19 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .mw-login button { font: inherit; font-weight: 700; font-size: 15px; padding: 12px; border: 0; border-radius: 10px; background: #2446C6; color: #fff; cursor: pointer; }
 .mw-login button:disabled { opacity: .6; cursor: default; }
 .mw-login-err { margin: 0; min-height: 18px; color: var(--color-bad); font-size: 13px; }
+/* Mobile (contrôle du 08/12) : pied caché tant qu'on n'est pas connecté, case plus grande, bandeau resserré. */
+.mw-foot[hidden] { display: none; }
+.mw-login .mw-check { padding: 8px 0; cursor: pointer; }
+.mw-login .mw-check input { width: 18px; height: 18px; margin: 0; flex: none; }
+.mw-foot a { display: inline-block; padding: 8px 0; }
+.mw-badge .mw-m { display: none; }
+@media (max-width: 600px) {
+  .mw-badge .mw-d { display: none; }
+  .mw-badge .mw-m { display: inline; }
+  .mw-badge { font-size: 12px; padding: 6px 10px; }
+  .mw-badge-txt { gap: 1px; }
+  .mw-login { margin: 6vh auto; }
+}
 </style>
 </head>
 <body>
@@ -153,7 +166,8 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .ei-wa-btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 6px 14px; cursor: pointer; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); }
 .ei-wa-btn.ei-wa-ok { border-color: var(--color-ok); color: var(--color-ok); }
 .ei-wa-todo { color: var(--color-bad); }
-.ei-ticker { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; margin: var(--cds-gap-sm) 0; min-height: 20px; text-align: center; }
+.ei-ticker .ei-live-dot { display: inline-block; margin-right: 6px; vertical-align: 1px; }
+.ei-ticker { display: block; font-size: 13px; margin: var(--cds-gap-sm) 0; min-height: 20px; text-align: center; }
 .ei-live-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 @keyframes ei-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: no-preference) { .ei-live-dot { animation: ei-blink 1.6s ease-in-out infinite; } }
@@ -166,7 +180,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .ei-num { width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-border-line); color: var(--color-fg-muted); }
 .ei-after { border-style: dashed; }
 .ei-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.ei-foot summary { cursor: pointer; }
+.ei-foot summary { cursor: pointer; padding: 12px 0; }
 @media (max-width: 640px) {
   .ei-cal-head { display: none; }
   .ei-cal-week { grid-template-columns: 1fr; }
@@ -504,7 +518,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       .attr('role', 'img').attr('aria-label', el.dataset.aud + ' : ' + (key === 'cout' ? 'coût par inscrit' : 'budget dépensé') + ' par jour');
     var tip = d3.select(el).append('div').attr('class', 'ei-tip').style('display', 'none');
     var g = svg.selectAll('g').data(rows).join('g');
-    var fs = rows.length > 4 ? 10 : 12;
+    var fs = rows.length > 4 ? 11 : 12;
     g.append('rect').attr('x', function (r) { return x(r.periode); }).attr('width', x.bandwidth())
       .attr('y', function (r) { return y(Number(r[key])); }).attr('height', function (r) { return y(0) - y(Number(r[key])); })
       .attr('rx', 4).style('fill', function (r, i) { return i === rows.length - 1 ? marque : 'var(--cds-chart-muted)'; })
@@ -827,8 +841,16 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
         gLab.selectAll('text').data(pts.filter(function (p) { return +p.inscrits / max > 0.05; }).concat([{ pays: 'Marrakech', lon: HUB[0], lat: HUB[1] }]), function (p) { return p.pays; })
           .join('text').attr('class', 'ei-glabel')
           .style('display', function (p) { return vis([+p.lon, +p.lat]) ? null : 'none'; })
-          .attr('x', function (p) { return proj([+p.lon, +p.lat])[0] + 10; }).attr('y', function (p) { return proj([+p.lon, +p.lat])[1] + 4; })
+          .attr('text-anchor', function (p) { return p.inscrits == null ? 'end' : null; })
+          .attr('x', function (p) { return proj([+p.lon, +p.lat])[0] + (p.inscrits == null ? -10 : 10); }).attr('y', function (p) { return proj([+p.lon, +p.lat])[1] + 4; })
           .text(function (p) { return p.inscrits != null ? p.pays + ' · ' + fmt(p.inscrits) : p.pays; });
+        // Étiquettes qui se chevauchent (France / Belgique) : on décale vers le bas celle du dessous.
+        var labs = gLab.selectAll('text').nodes().filter(function (n) { return n.style.display !== 'none' && n.getAttribute('text-anchor') !== 'end'; })
+          .sort(function (a, b) { return +a.getAttribute('y') - +b.getAttribute('y'); });
+        for (var li = 1; li < labs.length; li++) {
+          var ya = +labs[li - 1].getAttribute('y'), yb = +labs[li].getAttribute('y');
+          if (yb - ya < 15 && Math.abs(+labs[li].getAttribute("x") - +labs[li - 1].getAttribute("x")) < 90) labs[li].setAttribute("y", ya + 15);
+        }
         var now = d3.now();
         m.drops = m.drops.filter(function (dp) { return now - dp.t0 < 3200; });
         var dsel = gDrop.selectAll('g.ei-drop').data(m.drops.filter(function (dp) { return now >= dp.t0; }), function (dp) { return dp.key; })
@@ -1207,13 +1229,27 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     [['Google Analytics', 'Google Analytics', 'visites et pages, toutes les heures'], ['Meta', 'Meta', 'pubs, budgets et abonnés, toutes les heures'], ['GHL', 'GHL (CRM)', 'inscrits, indicatifs et RDV, toutes les heures']].forEach(function (s) {
       if (!majSources[s[0]]) return;
       var p = perimesAuto.filter(function (x) { return x.source === s[0]; })[0];
-      lignes.push({ alerte: !!p, txt: s[1] + ' : ' + (p ? '⚠ ne répond pas, chiffres du ' : 'mis à jour le ') + heureExacte(majSources[s[0]]) + (p ? '' : ' · ' + s[2]) });
+      var hx = heureExacte(majSources[s[0]]), cut = hx.indexOf(' · ');
+      var hMa = cut < 0 ? hx : hx.slice(0, cut), hPa = cut < 0 ? '' : hx.slice(cut);
+      lignes.push(p ? { alerte: true, txt: s[1] + ' : ⚠ ne répond pas, chiffres du ' + hx }
+        : { alerte: false, parts: [[s[1] + ' : '], ['mis à jour le ', 1], [hMa], [hPa + ' · ' + s[2], 1]] });
     });
-    if (store.inscrits_direct && store.inscrits_direct.status === 'ok')
-      lignes.push({ alerte: false, txt: 'Inscriptions en direct (GHL) : dernier inscrit le ' + (dernierInscrit ? heureExacte(dernierInscrit) : '—') + ' · à la minute' });
+    if (store.inscrits_direct && store.inscrits_direct.status === 'ok') {
+      var hd = dernierInscrit ? heureExacte(dernierInscrit) : '—', cd = hd.indexOf(' · ');
+      lignes.push({ alerte: false, parts: [['Inscriptions en direct (GHL)', 1], ['Direct', 2], [' : dernier inscrit le '], [cd < 0 ? hd : hd.slice(0, cd)], [(cd < 0 ? '' : hd.slice(cd)) + ' · à la minute', 1]] });
+    }
     if (!lignes.length) lignes.push({ alerte: false, txt: 'Chiffres publiés le ' + new Date(publieIso).toLocaleString('fr-FR', { timeZone: 'UTC', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' (Maroc)' });
     var box = b.querySelector('.mw-badge-txt'); box.replaceChildren();
-    lignes.forEach(function (l) { var d = document.createElement('span'); d.className = 'mw-src' + (l.alerte ? ' mw-src-alerte' : ''); d.textContent = l.txt; box.append(d); });
+    lignes.forEach(function (l) {
+      var d = document.createElement('span'); d.className = 'mw-src' + (l.alerte ? ' mw-src-alerte' : '');
+      if (l.parts) l.parts.forEach(function (pt) {
+        // pt[1] : 1 = détail masqué sur téléphone, 2 = libellé court affiché sur téléphone seulement
+        if (!pt[1]) { d.append(pt[0]); return; }
+        var s = document.createElement('span'); s.className = pt[1] === 1 ? 'mw-d' : 'mw-m'; s.textContent = pt[0]; d.append(s);
+      });
+      else d.textContent = l.txt;
+      box.append(d);
+    });
     b.classList.toggle('mw-badge-alerte', lignes.some(function (l) { return l.alerte; }));
   }
   function chargerDirect() {
