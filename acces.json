@@ -1,10 +1,11 @@
 {
  "comptes": {
   "rachid": {
-   "sel": "VckKiOG19xRv0KgEDZHBAg",
+   "sel": "Pp8NHZVSFuEXUyoebafcRA",
    "iterations": 600000,
-   "cle": "aZkAdEWRNfVvNp1wX0-1X81huCL6XG-jsRFys2QMphWPQWkyvhfT4SfqdMr1epi5Dabj1anym06_1JK_",
-   "cree": "2026-12-07"
+   "cle": "hgtvAU1ofIKzANvM2zdmxLcIZNPtldkmbCS_MhTWpXP-LRJD2fnZAqgBJbM4PtjW8skBKdd9Eiz6P_6P",
+   "cree": "2026-12-08",
+   "vue": "client"
   },
   "gaston": {
    "sel": "UeUMYkGByZcTAESGFhmL_A",
