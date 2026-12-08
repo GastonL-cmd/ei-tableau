@@ -477,7 +477,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   dash.draw('tendance', function (el) {
     var d = dash.data('chiffres'); skel(el, d.status);
     if (d.status !== 'ok') { el.textContent = '—'; return; }
-    var cpl = d.data.filter(function (r) { return String(r.id).indexOf('cpl_') === 0; });
+    var cpl = d.data.filter(function (r) { return ['cpl_maroc', 'cpl_europe', 'cpl_retarg'].indexOf(r.id) !== -1; });
     var baisse = cpl.filter(function (r) { return Number(r.valeur) < Number(r.avant); }).length;
     el.textContent = baisse === cpl.length ? 'en baisse sur les ' + cpl.length + ' audiences publicitaires'
       : baisse === 0 ? 'en hausse sur les audiences publicitaires'
