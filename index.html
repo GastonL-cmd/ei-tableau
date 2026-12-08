@@ -841,11 +841,11 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
         gLab.selectAll('text').data(pts.filter(function (p) { return +p.inscrits / max > 0.05; }).concat([{ pays: 'Marrakech', lon: HUB[0], lat: HUB[1] }]), function (p) { return p.pays; })
           .join('text').attr('class', 'ei-glabel')
           .style('display', function (p) { return vis([+p.lon, +p.lat]) ? null : 'none'; })
-          .attr('text-anchor', function (p) { return p.inscrits == null ? 'end' : null; })
-          .attr('x', function (p) { return proj([+p.lon, +p.lat])[0] + (p.inscrits == null ? -10 : 10); }).attr('y', function (p) { return proj([+p.lon, +p.lat])[1] + 4; })
+          .attr('text-anchor', function (p) { return p.inscrits == null ? 'middle' : null; })
+          .attr('x', function (p) { return proj([+p.lon, +p.lat])[0] + (p.inscrits == null ? 0 : 10); }).attr('y', function (p) { return proj([+p.lon, +p.lat])[1] + (p.inscrits == null ? 24 : 4); })
           .text(function (p) { return p.inscrits != null ? p.pays + ' · ' + fmt(p.inscrits) : p.pays; });
         // Étiquettes qui se chevauchent (France / Belgique) : on décale vers le bas celle du dessous.
-        var labs = gLab.selectAll('text').nodes().filter(function (n) { return n.style.display !== 'none' && n.getAttribute('text-anchor') !== 'end'; })
+        var labs = gLab.selectAll('text').nodes().filter(function (n) { return n.style.display !== 'none' && !n.getAttribute('text-anchor'); })
           .sort(function (a, b) { return +a.getAttribute('y') - +b.getAttribute('y'); });
         for (var li = 1; li < labs.length; li++) {
           var ya = +labs[li - 1].getAttribute('y'), yb = +labs[li].getAttribute('y');
