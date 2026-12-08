@@ -844,8 +844,15 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
           .attr('text-anchor', function (p) { return p.inscrits == null ? 'middle' : null; })
           .attr('x', function (p) { return proj([+p.lon, +p.lat])[0] + (p.inscrits == null ? 0 : 10); }).attr('y', function (p) { return proj([+p.lon, +p.lat])[1] + (p.inscrits == null ? 24 : 4); })
           .text(function (p) { return p.inscrits != null ? p.pays + ' · ' + fmt(p.inscrits) : p.pays; });
+        // Étiquette qui sortirait à droite du globe (rotation) : on la passe à gauche de son point.
+        gLab.selectAll('text').each(function (p) {
+          if (p.inscrits == null || this.style.display === 'none') return;
+          var px = proj([+p.lon, +p.lat])[0];
+          if (px + 10 + this.getComputedTextLength() > size - 2) this.setAttribute('text-anchor', 'end'), this.setAttribute('x', px - 10);
+          else this.removeAttribute('text-anchor');
+        });
         // Étiquettes qui se chevauchent (France / Belgique) : on décale vers le bas celle du dessous.
-        var labs = gLab.selectAll('text').nodes().filter(function (n) { return n.style.display !== 'none' && !n.getAttribute('text-anchor'); })
+        var labs = gLab.selectAll('text').nodes().filter(function (n) { return n.style.display !== 'none' && n.getAttribute('text-anchor') !== 'middle'; })
           .sort(function (a, b) { return +a.getAttribute('y') - +b.getAttribute('y'); });
         for (var li = 1; li < labs.length; li++) {
           var ya = +labs[li - 1].getAttribute('y'), yb = +labs[li].getAttribute('y');
