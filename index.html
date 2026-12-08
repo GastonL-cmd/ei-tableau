@@ -1147,8 +1147,8 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     var b = document.getElementById('mw-badge'); if (!b) return;
     var iso = majAuto || publieIso; if (!iso) return;
     b.hidden = false;
-    b.querySelector('.mw-badge-txt').textContent = 'Mis à jour ' + depuis(iso) + (majAuto && sourcesAuto.length ? ' (' + sourcesAuto.join(' et ') + ')' : '')
-      + (store.inscrits_direct && store.inscrits_direct.status === 'ok' ? ' · inscrits en direct' : '');
+    b.querySelector('.mw-badge-txt').textContent = 'Mis à jour ' + depuis(iso) + (majAuto && sourcesAuto.length ? ' (' + sourcesAuto.join(' et ') + ', toutes les heures)' : '')
+      + (store.inscrits_direct && store.inscrits_direct.status === 'ok' ? ' · inscrits GHL en direct' : '');
   }
   function chargerDirect() {
     if (!token || !LIVE_URL) { store.inscrits_direct = { status: 'error' }; dessiner(); return; }
