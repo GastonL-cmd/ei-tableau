@@ -181,6 +181,15 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .ei-after { border-style: dashed; }
 .ei-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .ei-foot summary { cursor: pointer; padding: 12px 0; }
+.ei-verif { border-left: 4px solid var(--color-bad); }
+.ei-verif ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: var(--cds-font-size-body); line-height: 1.45; }
+.ei-verif q { font-style: italic; }
+.ei-lien { display: flex; flex-direction: column; gap: 8px; }
+.ei-lien h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.ei-lien h3 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ei-lien p { margin: 0; font-size: 14px; color: var(--color-fg-muted); }
+.ei-lien-url { font-size: 12px; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.ei-lien .ei-wa-btn { align-self: flex-start; }
 @media (max-width: 640px) {
   .ei-cal-head { display: none; }
   .ei-cal-week { grid-template-columns: 1fr; }
@@ -397,6 +406,22 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
         <ul class="ei-list ei-att" data-draw="att" data-qui="MorningWay" data-source="attentes"></ul>
       </div>
     </div>
+  </section>
+
+  <section id="liens">
+    <h2 class="ei-h2">Liens importants<span class="ei-period">.</span></h2>
+    <div class="ei-card ei-verif" id="a-verifier-rachid">
+      <p class="ei-who"><span class="ei-dot ei-dot-r"></span>À vérifier / valider par Rachid avant jeudi</p>
+      <ol>
+        <li>Relire la nouvelle version des slides (V8, liens ci-dessous).</li>
+        <li>Valider la reformulation de la slide&nbsp;33 (Projet Muslim)&nbsp;: <q>Appartements 2 chambres avec rooftop, dès 1&#8239;190&#8239;000&nbsp;DH</q>.</li>
+        <li>Valider la reformulation de la slide&nbsp;40 (Tiguert)&nbsp;: <q>En bord de mer, avec des équipements de qualité.</q></li>
+        <li>Vérifier le prix des Villas Marrakech, «&nbsp;Dès 4,9&nbsp;MDH&nbsp;» (slide&nbsp;46).</li>
+        <li>Regarder la nouvelle slide&nbsp;11&nbsp;: l'appel à l'action vers 20&nbsp;min.</li>
+        <li>Vérifier le QR code de réservation, présent sur toutes les slides.</li>
+      </ol>
+    </div>
+    <div class="ei-grid-wide" data-draw="liens" data-source="liens" style="margin-top: var(--cds-gap-md)"></div>
   </section>
 
   <section id="messages-whatsapp">
@@ -1078,6 +1103,28 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     ta.remove();
     return ok ? Promise.resolve() : Promise.reject(new Error('copie refusée'));
   }
+  dash.draw('liens', function (el) {
+    var d = dash.data('liens'); skel(el, d.status);
+    el.replaceChildren();
+    if (d.status === 'error') { pending(el, 'Liens indisponibles.'); return; }
+    if (d.status !== 'ok') return;
+    d.data.slice().sort(function (a, b) { return Number(a.ordre) - Number(b.ordre); }).forEach(function (r) {
+      var card = document.createElement('article'); card.className = 'ei-card ei-lien';
+      var h = document.createElement('h3'); var a = document.createElement('a');
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.titre; h.append(a);
+      var p = document.createElement('p'); p.textContent = r.detail || '';
+      var u = document.createElement('span'); u.className = 'ei-lien-url ei-mono'; u.textContent = String(r.url).replace(/^https:\/\//, '');
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ei-wa-btn'; btn.textContent = 'Copier le lien';
+      btn.addEventListener('click', function () {
+        copyText(String(r.url)).then(function () {
+          btn.textContent = 'Lien copié ✓'; btn.classList.add('ei-wa-ok');
+          setTimeout(function () { btn.textContent = 'Copier le lien'; btn.classList.remove('ei-wa-ok'); }, 2000);
+        }, function () { window.prompt('Lien :', r.url); });
+      });
+      card.append(h, p, u, btn); el.append(card);
+    });
+  });
+
   dash.draw('wa', function (el) {
     var d = dash.data('messages_whatsapp'); skel(el, d.status);
     el.replaceChildren();
