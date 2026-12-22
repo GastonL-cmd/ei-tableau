@@ -169,6 +169,49 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   .d-logo img { height: 30px; } .d-wm { font-size: 18px; }
   .d section { margin-bottom: 30px; }
 }
+.d-title { margin-bottom: 4px !important; }
+.d-st { color: var(--color-fg-muted); font-size: 17px; margin: 0 0 18px !important; }
+.d-eco { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; list-style: none; margin: 0 0 26px; padding: 0; }
+.d-eco li { background: #fff; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 12px; min-width: 0; }
+.d-eco .l1 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.d-eco svg { display: block; width: 22px; height: 22px; }
+.d-eco b { display: block; font-size: 13.5px; line-height: 1.25; }
+.d-eco span { font-size: 12.5px; color: var(--color-fg-muted); }
+.d-eco .q, .d-eco .h { display: block; } .d-eco .h { color: #15803D; font-weight: 600; }
+.d-eco .d-dot { width: 10px; height: 10px; }
+.d-eco .al .d-dot { background: #EA580C; animation: none; } .d-eco .al .h { color: #9A3412; font-weight: 600; }
+.d-def { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+.d-def b { color: #162A7A; }
+.d-mois { position: sticky; top: 0; z-index: 5; background: var(--color-bg); margin: 0 -20px 22px; padding: 10px 20px; border-bottom: 1px solid var(--color-border-line); display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.d-mois .d-per { padding: 0; }
+.d-mois .d-per button { min-height: 40px; font-size: 14.5px; }
+.d-mois p { font-size: 13.5px; color: var(--color-fg-muted); }
+.d-gt { font-size: 14px; font-weight: 700; margin: 18px 0 10px !important; } .d-gt:first-of-type { margin-top: 0 !important; }
+.d-g4 { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); }
+.d section > .d-g4 + * { margin-top: 14px; }
+.d-src { display: grid; grid-template-columns: minmax(120px, 230px) 1fr 92px 64px; gap: 4px 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--color-border-line); font-size: 14px; }
+.d-src:first-child { border-top: 0; font-size: 12.5px; color: var(--color-fg-muted); font-weight: 600; }
+.d-src > :nth-child(3), .d-src > :nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; }
+.d-bar { height: 12px; border-radius: 4px; background: #15803D; display: block; min-width: 3px; }
+.d-res { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 18px; padding: 24px; }
+.d-res .d-sub { color: #3F6212; }
+.d-net { background: #fff; border-radius: 14px; padding: 18px; border-top: 5px solid; min-width: 0; }
+.d-net .n { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.d-net .n svg { width: 28px; height: 28px; flex: none; }
+.d-net .p { font-size: clamp(38px, 7vw, 54px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; color: #15803D; margin-top: 12px !important; font-variant-numeric: tabular-nums; }
+.d-net .t { font-size: 14px; margin-top: 2px !important; }
+.d-net .j { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--color-fg-muted); margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--color-border-line); }
+.d-net .j b { color: #15803D; }
+.d-ag-z { border-top: 2px dashed #2446C6; padding-top: 26px; }
+@media (max-width: 900px) { .d-eco { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .d-g4 { grid-template-columns: 1fr 1fr; gap: 10px; } }
+@media (max-width: 600px) {
+  .d-eco { gap: 8px; margin-bottom: 20px; } .d-eco li { padding: 9px 10px; } .d-eco b { font-size: 12px; } .d-eco span { font-size: 11.5px; }
+  .d-def { grid-template-columns: 1fr; }
+  .d-mois p { width: 100%; font-size: 12.5px; } .d-mois { padding: 8px 20px; }
+  .d-src { grid-template-columns: 1fr 76px 48px; } .d-src > :nth-child(2) { display: none; } .d-src > :nth-child(3), .d-src > :nth-child(4) { text-align: right; }
+  .d-res { padding: 16px; margin: 0 -6px; }
+}
 </style>
 
 <div class="d">
@@ -177,28 +220,20 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       <div class="d-brands"><span class="d-wm">Morning<span>Way</span></span><span class="d-logo"><img src="logo-ethic-invest.png" alt="Ethic Invest" width="80" height="36"></span></div>
       <button class="d-btn" id="d-comme" data-vue="agence" type="button">Voir comme Rachid</button>
     </div>
-    <h1 class="d-title">Tes pubs, tes rendez-vous, tes ventes<i>.</i></h1>
-    <p class="d-frais" id="d-frais"><span class="d-dot"></span><span>Chargement…</span></p>
+    <h1 class="d-title">Villas Ouled Hassoun, Marrakech<i>.</i></h1>
+    <p class="d-st">Tes pubs, tes rendez-vous et tes ventes, en un coup d’œil.</p>
+    <ul class="d-eco" id="d-eco" aria-label="Outils connectés"></ul>
   </header>
-  <nav class="d-nav">
-    <div class="d-tabs" role="tablist">
-      <button role="tab" data-tab="vue">Vue d’ensemble</button>
-      <button role="tab" data-tab="acq">Acquisition</button>
-      <button role="tab" data-tab="rdv">RDV et ventes</button>
-      <button role="tab" data-tab="webi">Webi du 10/12</button>
-      <button role="tab" data-tab="mw" data-vue="agence" class="ag">🔒 MorningWay</button>
-    </div>
-    <div class="d-per" id="d-per" role="group" aria-label="Période"></div>
-  </nav>
-  <p class="d-quand" id="d-quand" style="margin:-8px 0 16px !important"></p>
-  <main>
-    <div data-pan="vue"></div><div data-pan="acq" hidden></div><div data-pan="rdv" hidden></div><div data-pan="webi" hidden></div><div data-pan="mw" data-vue="agence" hidden></div>
-  </main>
+  <div id="d-direct"></div>
+  <nav class="d-mois" aria-label="Choix du mois"><div class="d-per" id="d-per"></div><p id="d-quand"></p></nav>
+  <main id="d-page"></main>
+  <div id="d-mw" class="d-ag-z ag" data-vue="agence"></div>
   <details class="d-foot"><summary>D’où viennent les chiffres</summary>
-    <p><b>Leads et rendez-vous</b> : CRM GoHighLevel, relu toutes les 5 minutes et à l’ouverture de cette page. Un lead est une personne qui a rempli le formulaire de la page villas. Chaque personne compte une seule fois, même si elle a déplacé son rendez-vous. Les tests sont exclus.</p>
+    <p><b>Uniquement les villas Ouled Hassoun</b> : les rendez-vous pris pour d’autres projets ou pendant le webinaire ne sont pas comptés, sauf si la personne a aussi un dossier villas.</p>
+    <p style="margin-top:8px"><b>Leads et rendez-vous</b> : CRM GoHighLevel. Chaque personne compte une seule fois, même si elle a déplacé son rendez-vous. Les tests sont exclus.</p>
     <p style="margin-top:8px"><b>Maroc ou Europe</b> : d’après la campagne qui a amené la personne, jamais d’après l’indicatif de son téléphone.</p>
-    <p style="margin-top:8px"><b>Honoré</b> : rendez-vous marqué « Honoré » dans le CRM, ou passé sans avoir été marqué « Non honoré ».</p>
-    <p style="margin-top:8px"><b>Dépenses, clics</b> : Meta, relu toutes les heures. Le coût par lead divise la dépense par les leads arrivés dans le CRM ; il peut différer un peu de celui affiché par Meta.</p>
+    <p style="margin-top:8px"><b>R1 honoré</b> : marqué « Honoré » dans le CRM, ou passé sans avoir été marqué « Non honoré ».</p>
+    <p style="margin-top:8px"><b>Pubs</b> : Meta, qui publie lui-même ses chiffres avec quelques minutes de retard. Le coût par lead divise la dépense par les leads arrivés dans le CRM.</p>
   </details>
 </div>
 <script>
@@ -207,7 +242,6 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   var S = { honore: ['Honorés', 'var(--ok)', ''], a_venir: ['À venir', 'var(--av)', 's'], non_honore: ['Non honorés', 'var(--ko)', ''], annule: ['Annulés', 'var(--an)', 's'] };
   var QUI = ['Rachid', 'Wassyl'];
   var $ = function (s) { return document.querySelector(s); };
-  var pan = function (n) { return $('[data-pan="' + n + '"]'); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function n0(x) { return Math.round(x).toLocaleString('fr-FR').replace(/\u202f/g, '\u202f'); }
   function eur(x, d) { return x == null || !isFinite(x) ? '–' : x.toLocaleString('fr-FR', { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d }) + '\u00a0€'; }
@@ -219,37 +253,32 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   function ecart(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1; }
   function somme(r, f) { return r.reduce(function (s, x) { return s + f(x); }, 0); }
   function zone(z) { return z === MA || z === EU ? z : 'Autre'; }
-  var PER = {
-    apres: ['Après le webi', function () { return ['2026-12-14', auj()]; }], j7: ['7 derniers jours', function () { return [plus(auj(), -6), auj()]; }], j30: ['30 derniers jours', function () { return [plus(auj(), -29), auj()]; }],
-    pendant: ['Semaine du webi', function () { return ['2026-12-07', '2026-12-13']; }], avant: ['Avant le webi', function () { return ['2026-11-19', '2026-12-06']; }], tout: ['Depuis le début', function () { return ['2026-11-19', auj()]; }]
-  };
-  var etat = { tab: 'vue', per: 'apres', pipe: 'Villas' };
-  try { Object.assign(etat, JSON.parse(localStorage.getItem('mw_ei_vue2') || '{}')); } catch (e) {}
-  if (!PER[etat.per]) etat.per = 'apres'; if (!pan(etat.tab)) etat.tab = 'vue';
-  var D = null, comme = false;
+  var NOMS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  function moisListe() { var l = [], a = 2026, m = 11, f = auj().slice(0, 7); for (var k = 0; k < 120; k++) { var c = a + '-' + ('0' + m).slice(-2); l.push(c); if (c >= f) break; if (++m > 12) { m = 1; a++; } } return l; }
+  function nomMois(c) { return NOMS[+c.slice(5) - 1] + ' ' + c.slice(0, 4); }
+  function deMois(c) { var n = nomMois(c); return (/^[aeiouéh]/.test(n) ? 'd’' : 'de ') + n; }
+  var etat = { mois: auj().slice(0, 7), pipe: 'Villas' }, D = null, comme = false;
 
-  // Tous les chiffres d'une période. Leads et dépenses : pubs villas. RDV : toutes origines.
-  function calc(p) {
-    var a = p[0], b = p[1], dans = function (r) { return r[0] >= a && r[0] <= b; };
-    var leads = D.crm.leads.filter(dans), r1 = D.crm.r1.filter(dans), pubs = D.pubs.pubs.filter(dans);
-    var o = { jours: ecart(a, b), leads: leads, r1: r1, pubs: pubs, r2: D.crm.r2.filter(dans), r3: D.crm.r3.filter(dans), z: {} };
+  // Tous les chiffres d'un mois, pour les villas seulement.
+  function calc(m) {
+    var dans = function (r) { return r[0].slice(0, 7) === m; };
+    var leads = D.crm.leads.filter(dans), r1 = D.crm.r1.filter(function (r) { return dans(r) && r[12]; }), pubs = D.pubs.pubs.filter(function (r) { return dans(r) && r[1] === 'villas'; });
+    var v = function (r) { return dans(r) && r[6]; }, o = { m: m, leads: leads, r1: r1, pubs: pubs, r2: D.crm.r2.filter(v), r3: D.crm.r3.filter(v), z: {} };
     [MA, EU, 'Autre', 'T'].forEach(function (z) {
-      var f = function (k, v) { return z === 'T' || (k === 'autre' ? 'Autre' : zone(v)) === z; };
-      var pv = pubs.filter(function (r) { return r[1] === 'villas' && (z === 'T' || zone(r[2]) === z); });
-      var l = leads.filter(function (r) { return f(r[1], r[2]); }), lp = l.filter(function (r) { return r[1] === 'villas'; }), r = r1.filter(function (x) { return f(x[4], x[5]); });
-      var h = r.filter(function (x) { return x[3] === 'honore'; });
-      o.z[z] = { dep: somme(pv, function (x) { return x[4]; }), aff: somme(pv, function (x) { return x[5]; }), clics: somme(pv, function (x) { return x[6]; }),
+      var f = function (k, y) { return z === 'T' || (k === 'autre' ? 'Autre' : zone(y)) === z; };
+      var pv = pubs.filter(function (r) { return z === 'T' || zone(r[2]) === z; }), l = leads.filter(function (r) { return f(r[1], r[2]); }), lp = l.filter(function (r) { return r[1] === 'villas'; }), r = r1.filter(function (x) { return f(x[4], x[5]); });
+      var h = r.filter(function (x) { return x[3] === 'honore'; }), jours = {}; pv.forEach(function (x) { if (x[4] > 0) jours[x[0]] = 1; });
+      var q = o.z[z] = { dep: somme(pv, function (x) { return x[4]; }), jours: Object.keys(jours).length, aff: somme(pv, function (x) { return x[5]; }), clics: somme(pv, function (x) { return x[6]; }),
         leads: somme(l, function (x) { return x[5]; }), leadsPub: somme(lp, function (x) { return x[5]; }), leadsR1: somme(l, function (x) { return x[4] ? x[5] : 0; }),
         r1: r.length, hon: h.length, passes: r.filter(function (x) { return x[3] === 'honore' || x[3] === 'non_honore'; }).length, r2: r.filter(function (x) { return x[7] && x[7] !== 'annule'; }).length, honR2: h.filter(function (x) { return x[7] && x[7] !== 'annule'; }).length,
-        r3: r.filter(function (x) { return x[9] && x[9] !== 'annule'; }).length, sig: r.filter(function (x) { return x[11] === 'Contrat signé'; }).length,
-        rib: r.filter(function (x) { return x[11] === 'Unité validée + RIB envoyé'; }).length };
-      o.z[z].cpl = o.z[z].leadsPub ? o.z[z].dep / o.z[z].leadsPub : null;
+        r3: r.filter(function (x) { return x[9] && x[9] !== 'annule'; }).length, sig: r.filter(function (x) { return x[11] === 'Contrat signé'; }).length };
+      q.cpl = q.leadsPub ? q.dep / q.leadsPub : null;
     });
     return o;
   }
   function kpi(k, v, s) { return '<div class="d-card"><p class="d-k">' + k + '</p><p class="d-v">' + v + '</p>' + (s ? '<p class="d-s">' + s + '</p>' : '') + '</div>'; }
   function legende(l) { return '<p class="d-leg">' + l.map(function (x) { return '<span><span class="d-sw" style="background:' + x[1] + '"></span>' + x[0] + '</span>'; }).join('') + '</p>'; }
-  var LZ = [['Pubs Maroc', C.Maroc], ['Pubs Europe', C.Europe]], LZA = LZ.concat([['Reciblage ou hors pub', C.Autre]]);
+  var LZ = [['Pubs Maroc', C.Maroc], ['Pubs Europe', C.Europe]], LZA = LZ.concat([['Hors pub', C.Autre]]);
   // parts : [valeur, couleur, nom, classe] ; max : largeur de référence
   function seg(parts, max) {
     var t = somme(parts, function (p) { return p[0]; }), w = max ? t / max * 100 : 100;
@@ -271,7 +300,6 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       var x = g + i * bw + (bw - w) / 2, bas0 = 0;
       c[4].forEach(function (z) { var q = val(j, z); if (!q) return; var y1 = y(bas0 + q), h = y(bas0) - y1 - (bas0 ? 2 : 0); s += '<rect x="' + x + '" y="' + y1 + '" width="' + w + '" height="' + Math.max(h, 1) + '" rx="' + Math.min(2, w / 3) + '" style="fill:' + C[z] + '"/>'; bas0 += q; });
       if ((jours.length - 1 - i) % saut === 0) s += '<text x="' + (g + i * bw + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle">' + jm(j) + '</text>';
-      if (j === '2026-12-10') s += '<text x="' + (g + i * bw + bw / 2) + '" y="' + (haut + 2) + '" text-anchor="middle" style="font-weight:700;fill:#162A7A">webi</text>';
     });
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">' + s + '</svg><div class="d-tip" hidden></div>';
     var tip = el.querySelector('.d-tip');
@@ -282,138 +310,121 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     };
     el.onpointerleave = function () { tip.hidden = true; };
   }
-  function listeJours(p) { var l = [], j = p[0]; while (j <= p[1] && l.length < 400) { l.push(j); j = plus(j, 1); } return l; }
+  function listeJours(m) { var l = [], j = m + '-01', f = auj(); while (j.slice(0, 7) === m && j <= f) { l.push(j); j = plus(j, 1); } return l; }
+  function depuis(iso) { var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 1 ? 'à l’instant' : m < 60 ? 'il y a ' + m + ' min' : m < 2880 ? 'il y a ' + Math.floor(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' jours'; }
+
+  var IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="d-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#d-ig)"/><rect x="6" y="6" width="12" height="12" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r=".95" fill="#fff"/></svg>';
+  var FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9v2.4h2v6z" fill="#fff"/></svg>';
+  // Outils connectés : nom, ce qu'on y lit, heure de la dernière lecture réussie, retard toléré (min), logo.
+  function eco() {
+    var h = D.pubs.heures || {}, L = [
+      ['GoHighLevel', 'leads et RDV', D.crm.maj, 30, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l4 5H6.6v13H3.4V8H1z" fill="#FBBF24"/><path d="M12 8l4 5h-2.4v8h-3.2v-8H8z" fill="#2F80ED"/><path d="M19 3l4 5h-2.4v13h-3.2V8H15z" fill="#22C55E"/></svg>'],
+      ['Meta Ads', 'pubs', h.meta || D.pubs.maj, 30, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 14.6C2.6 9.9 4.7 6.2 7.4 6.2c3.9 0 5.4 11.6 9.4 11.6 2.7 0 4.6-1.4 4.6-4.4 0-3.9-2-7.2-4.7-7.2-4 0-5.6 11.6-9.7 11.6-2.6 0-4.4-.9-4.4-3.2z" fill="none" stroke="#0866FF" stroke-width="2.5"/></svg>'],
+      ['Instagram', 'abonnés', h.abonnes, 30, IG],
+      ['Google Analytics', 'visiteurs', h.ga, 30, '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="2" width="6" height="20" rx="3" fill="#F9AB00"/><rect x="9" y="9" width="6" height="13" rx="3" fill="#E37400"/><circle cx="5" cy="19" r="3" fill="#E37400"/></svg>'],
+      ['Microsoft Clarity', 'suivi actif', h.clarity, 180, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.4v9.4H2z" fill="#F25022"/><path d="M12.6 2H22v9.4h-9.4z" fill="#7FBA00"/><path d="M2 12.6h9.4V22H2z" fill="#00A4EF"/><path d="M12.6 12.6H22V22h-9.4z" fill="#FFB900"/></svg>'],
+      ['MorningWay', 'dashboard', D.vu, 30, '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2446C6"/><path d="M7 23V10h3.6l4.4 6.6 4.4-6.6H23v13h-3.4v-7.6L15 22l-4.6-6.6V23z" fill="#fff"/><circle cx="26" cy="23" r="2.6" fill="#F59E0B"/></svg>']
+    ];
+    $('#d-eco').innerHTML = L.map(function (x) {
+      var al = !x[2] || (Date.now() - Date.parse(x[2])) / 60000 > x[3];
+      return '<li class="' + (al ? 'al' : '') + '"><div class="l1">' + x[4] + '<span class="d-dot" title="' + (al ? 'En retard' : 'Connecté') + '"></span></div><b>' + x[0] + '</b><span class="q">' + x[1] + '</span><span class="h">' + (x[2] ? (al ? 'en retard, ' : '') + depuis(x[2]) : 'ne répond pas') + '</span></li>';
+    }).join('');
+  }
 
   function direct() {
-    var t = auj(), h = plus(t, -1), L = D.crm.leads, R = D.crm.r1;
-    var l = function (j) { return somme(L.filter(function (r) { return r[0] === j; }), function (r) { return r[5]; }); }, r = function (j) { return R.filter(function (x) { return x[0] === j; }).length; };
-    var hr = function (s) { if (!s) return ''; var m = s.slice(11, 13) * 1 + ' h ' + s.slice(14, 16); return (s.slice(0, 10) === t ? 'dernier à ' : 'dernier le ' + jm(s) + ' à ') + m; };
-    return '<section><div class="d-card d-live"><p class="d-live-t"><span class="d-dot"></span>Aujourd’hui, <br>en direct</p>' +
+    var t = auj(), h = plus(t, -1), l = function (j) { return somme(D.crm.leads.filter(function (r) { return r[0] === j; }), function (r) { return r[5]; }); };
+    var R = D.crm.r1.filter(function (r) { return r[12]; }), r = function (j) { return R.filter(function (x) { return x[0] === j; }).length; }, d = R.length ? R[R.length - 1][0] + ' ' + R[R.length - 1][1] : null;
+    var hr = function (s) { if (!s) return ''; return (s.slice(0, 10) === t ? 'dernier à ' : 'dernier le ' + jm(s) + ' à ') + s.slice(11, 13) * 1 + ' h ' + s.slice(14, 16); };
+    return '<section><div class="d-def"><p><b>Lead</b> : la personne a rempli le <b>formulaire villas</b> (budget, apport, coordonnées).</p><p><b>R1</b> : elle est allée plus loin et a <b>réservé un appel</b> avec toi ou Wassyl.</p></div>' +
+      '<div class="d-card d-live"><p class="d-live-t"><span class="d-dot"></span>Aujourd’hui, <br>en direct</p>' +
       '<div><p class="d-k">Nouveaux leads</p><p class="d-v">' + l(t) + '</p><p class="d-s">' + hr(D.crm.dernier_lead) + '<br>hier : ' + l(h) + '</p></div>' +
-      '<div><p class="d-k">R1 pris</p><p class="d-v">' + r(t) + '</p><p class="d-s">' + hr(D.crm.dernier_r1) + '<br>hier : ' + r(h) + '</p></div></div></section>';
+      '<div><p class="d-k">R1 réservés</p><p class="d-v">' + r(t) + '</p><p class="d-s">' + hr(d) + '<br>hier : ' + r(h) + '</p></div></div></section>';
   }
-
   function fait(l) { return l.filter(function (r) { return r[2] === 'honore'; }).length; }
-  function vue(p, o) {
-    var t = o.z.T, a = ['avant', 'pendant', 'apres'].map(function (k) { return calc(PER[k][1]()); });
-    var par = function (x, j) { return '<small>' + (x / j).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '\u00a0/\u00a0jour</small>'; };
-    var lig = function (nom, f) { return '<tr><td>' + nom + '</td>' + a.map(function (x) { return '<td>' + f(x) + '</td>'; }).join('') + '</tr>'; };
-    var mz = [MA, EU].map(function (z) { return o.z[z]; }), l2 = function (nom, f) { return '<tr><td>' + nom + '</td>' + mz.map(function (x) { return '<td>' + f(x) + '</td>'; }).join('') + '</tr>'; };
-    return direct() + '<section><h2>L’essentiel<i>.</i></h2><p class="d-sub">Pubs villas et rendez-vous de la période choisie.</p><div class="d-g">' +
-      kpi('Dépense pub', eur(t.dep), 'campagne villas') + kpi('Leads', n0(t.leads), 'formulaire rempli') + kpi('Coût par lead', eur(t.cpl, 2), 'Maroc ' + eur(o.z.Maroc.cpl, 2) + ' · Europe ' + eur(o.z.Europe.cpl, 2)) +
-      kpi('R1 pris', n0(t.r1), pl(t.hon, 'honoré') + ' à ce jour') + kpi('R2 pris', n0(o.r2.length), fait(o.r2) + ' déjà faits') + kpi('Visites prises', n0(o.r3.length), fait(o.r3) + ' déjà faites') + '</div></section>' +
-      '<section><h2>Avant et après le webi<i>.</i></h2><p class="d-sub">Les périodes n’ont pas la même durée : la moyenne par jour permet de comparer.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th><th>Avant<small>19/11 au 06/12</small></th><th>Semaine du webi<small>07/12 au 13/12</small></th><th>Après<small>depuis le 14/12</small></th></tr></thead><tbody>' +
-      lig('Dépense pub villas', function (x) { return eur(x.z.T.dep) + par(x.z.T.dep, x.jours).replace('\u00a0/', '\u00a0€\u00a0/'); }) + lig('Leads', function (x) { return n0(x.z.T.leads) + par(x.z.T.leads, x.jours); }) +
-      lig('Coût par lead', function (x) { return x.z.T.leadsPub < 10 ? '<small>trop peu de leads</small>' : eur(x.z.T.cpl, 2); }) + lig('R1 pris', function (x) { return n0(x.z.T.r1) + par(x.z.T.r1, x.jours); }) +
-      lig('R1 honorés<small>sur les R1 déjà passés</small>', function (x) { var f = x.r1.filter(function (r) { return r[3] === 'honore' || r[3] === 'non_honore'; }).length; return pct(x.z.T.hon, f) + '<small>' + x.z.T.hon + ' sur ' + f + '</small>'; }) +
-      lig('Passage de R1 à R2<small>sur les R1 honorés</small>', function (x) { return pct(x.z.T.honR2, x.z.T.hon) + '<small>' + x.z.T.honR2 + ' sur ' + x.z.T.hon + '</small>'; }) +
-      '</tbody></table><p class="d-note">Pendant la semaine du webi, les pubs villas étaient presque à l’arrêt : les R1 viennent du webinaire. Les R1 les plus récents n’ont pas encore eu le temps de passer en R2.</p></div></section>' +
-      '<section><h2>Maroc et Europe, jusqu’à la vente<i>.</i></h2><p class="d-sub">Ce que donnent les personnes amenées par chaque campagne sur la période, villas et webinaire compris.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th><th><span class="d-sw" style="background:var(--ma)"></span>Pubs Maroc</th><th><span class="d-sw" style="background:var(--eu)"></span>Pubs Europe</th></tr></thead><tbody>' +
-      l2('Dépense pub villas', function (x) { return eur(x.dep); }) + l2('Leads villas', function (x) { return n0(x.leads); }) + l2('Leads qui prennent un R1', function (x) { return pct(x.leadsR1, x.leads); }) +
-      l2('R1 pris', function (x) { return n0(x.r1); }) + l2('R1 honorés<small>sur les R1 déjà passés</small>', function (x) { return pct(x.hon, x.passes) + '<small>' + x.hon + ' sur ' + x.passes + '</small>'; }) + l2('Passés en R2', function (x) { return n0(x.r2); }) + l2('Visites', function (x) { return n0(x.r3); }) + l2('Contrats signés', function (x) { return n0(x.sig); }) +
-      '</tbody></table></div></section>';
-  }
 
   function nomVisuel(v) { var m = /REEL(\d+)_HOOK(\d+)/i.exec(v || ''); return m ? 'Reel ' + m[1] + ', accroche ' + m[2] : String(v || '').replace(/ - Copie.*/, '').replace(/^EI_(MARRAKECH_)?/, '').replace(/_/g, ' ').toLowerCase(); }
-  function acq(p, o) {
-    var t = o.z.T, vis = {}, jours = listeJours(p), iD = {}, iL = {};
-    o.pubs.forEach(function (r) { if (r[1] !== 'villas') return; var k = r[0] + zone(r[2]); iD[k] = (iD[k] || 0) + r[4]; var n = nomVisuel(r[3]); vis[n] = vis[n] || { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; vis[n].dep += r[4]; });
-    o.leads.forEach(function (r) { var z = r[1] === 'autre' ? 'Autre' : zone(r[2]), k = r[0] + z; iL[k] = (iL[k] || 0) + r[5]; if (r[1] === 'villas' && r[3]) { var n = nomVisuel(r[3]); vis[n] = vis[n] || { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; vis[n].l += r[5]; if (r[4] && vis[n].r[zone(r[2])] != null) vis[n].r[zone(r[2])] += r[5]; } });
+  function page(o) {
+    var t = o.z.T, dm = deMois(o.m), nm = nomMois(o.m), jours = listeJours(o.m), iD = {}, iL = {}, vis = {}, V0 = function () { return { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; };
+    o.pubs.forEach(function (r) { var k = r[0] + zone(r[2]), n = nomVisuel(r[3]); iD[k] = (iD[k] || 0) + r[4]; (vis[n] = vis[n] || V0()).dep += r[4]; });
+    o.leads.forEach(function (r) { var z = r[1] === 'autre' ? 'Autre' : zone(r[2]), k = r[0] + z; iL[k] = (iL[k] || 0) + r[5]; if (r[1] === 'villas' && r[3]) { var n = nomVisuel(r[3]), x = vis[n] = vis[n] || V0(); x.l += r[5]; if (r[4] && x.r[zone(r[2])] != null) x.r[zone(r[2])] += r[5]; } });
     var V = Object.keys(vis).map(function (n) { var x = vis[n]; x.n = n; x.t = x.r.Maroc + x.r.Europe; return x; }).filter(function (x) { return x.dep >= 1 || x.l; }).sort(function (a, b) { return b.t - a.t || b.l - a.l; }), mv = Math.max.apply(null, V.map(function (x) { return x.t; }).concat([1]));
-    var camps = {}; o.pubs.forEach(function (r) { var k = r[1] + '|' + r[2]; camps[k] = camps[k] || [0, 0, 0, 0]; camps[k][0] += r[4]; camps[k][1] += r[5]; camps[k][2] += r[6]; camps[k][3] += r[7]; });
-    var ordre = [['villas|Maroc', 'Villas, Maroc', MA], ['villas|Europe', 'Villas, Europe', EU], ['webi|Maroc', 'Webinaire, Maroc'], ['webi|Europe', 'Webinaire, Europe'], ['webi|Reciblage', 'Webinaire, reciblage']];
-    var act = (D.pubs.actives || []).filter(function (x) { return x.k === 'villas'; });
-    var can = {}; (D.pubs.trafic || []).forEach(function (r) { if (r[0] < p[0] || r[0] > p[1] || /paid/i.test(r[1])) return; can[r[1]] = (can[r[1]] || 0) + r[2]; });
-    var FR = { 'Organic Social': 'Réseaux sociaux', Direct: 'Accès direct', Referral: 'Autres sites', 'Organic Search': 'Google', Email: 'E-mail', Unassigned: 'Non identifié' }, ck = Object.keys(can).sort(function (a, b) { return can[b] - can[a]; });
-    var ab = (D.auto && D.auto.datasets && D.auto.datasets.abonnes) || [];
-    var bySer = function (i) { return function (j, z) { return Math.round(i[j + z] || 0); }; };
-    return '<section><h2>Tes pubs<i>.</i></h2><p class="d-sub">' + (act.length ? 'En ligne en ce moment : ' + act.map(function (x) { return 'villas ' + x.z + (x.budget ? ' (' + eur(x.budget) + ' par jour)' : ''); }).join(' et ') + '.' : 'Aucune pub villas en ligne en ce moment.') + '</p><div class="d-g">' +
-      kpi('Dépense villas', eur(t.dep), eur(t.dep / o.jours) + ' par jour') + kpi('Clics sur le lien', n0(t.clics), pct1(t.clics, t.aff) + ' des affichages') + kpi('Leads venus des pubs', n0(t.leadsPub), pct1(t.leadsPub, t.clics) + ' des clics') + kpi('Coût par lead', eur(t.cpl, 2), 'villas, hors webinaire') + '</div>' +
-      '<div class="d-g2">' + colonnes('c-dep', 'Dépense villas par jour, en euros', jours, bySer(iD), '€', [MA, EU]) + colonnes('c-lead', 'Leads par jour', jours, bySer(iL), '', [MA, EU, 'Autre']) + '</div></section>' +
-      '<section><h2>Campagne par campagne<i>.</i></h2><p class="d-sub">Pour les villas, un lead est un formulaire rempli. Pour le webinaire, c’est une inscription.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th>Campagne</th><th>Dépense</th><th>Clics</th><th>Leads</th><th>Coût par lead</th></tr></thead><tbody>' +
-      ordre.filter(function (x) { return camps[x[0]] && camps[x[0]][0] >= 1; }).map(function (x) { var c = camps[x[0]], l = x[2] ? o.z[x[2]].leadsPub : c[3]; return '<tr><td>' + x[1] + '</td><td>' + eur(c[0]) + '</td><td>' + n0(c[2]) + '</td><td>' + n0(l) + '</td><td>' + (l ? eur(c[0] / l, 2) : '–') + '</td></tr>'; }).join('') + '</tbody></table></div></section>' +
-      '<section><h2>Les visuels qui amènent des R1<i>.</i></h2><p class="d-sub">Classés par nombre de R1 pris par les leads de la période, pas par nombre de leads.</p><div class="d-card">' + legende(LZ) +
-      (V.length ? V.map(function (x) { return '<div class="d-row"><span>' + esc(x.n) + '</span>' + seg([[x.r.Maroc, C.Maroc, MA], [x.r.Europe, C.Europe, EU]], mv) + '<b>' + x.t + ' R1</b><small>' + pl(x.l, 'lead') + ' · ' + eur(x.dep) + ' dépensés · ' + (x.l ? eur(x.dep / x.l, 2) + ' par lead' : 'aucun lead') + '</small></div>'; }).join('') : '<p class="d-vide">Aucune pub villas sur cette période.</p>') + '</div></section>' +
-      '<section><h2>L’organique<i>.</i></h2><p class="d-sub">Ce qui arrive sans publicité.</p><div class="d-g2"><div class="d-card"><h3>Page villas, hors pub</h3><p class="d-v">' + n0(o.z.Autre.leads) + '</p><p class="d-s">' + (o.z.Autre.leads > 1 ? 'leads' : 'lead') + ' sans campagne identifiée, sur ' + n0(t.leads) + '</p>' +
-      (ck.length ? '<table class="d-t" style="margin-top:14px"><thead><tr><th>Visiteurs de la page</th><th></th></tr></thead><tbody>' + ck.map(function (k) { return '<tr><td>' + esc(FR[k] || k) + '</td><td>' + n0(can[k]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') + '</div>' +
-      '<div class="d-card"><h3>Abonnés</h3>' + ab.map(function (r) { var g = r.aujourdhui - r.au_01_12; return '<p class="d-k" style="margin-top:10px">' + esc(r.reseau) + '</p><p class="d-v">' + n0(r.aujourdhui) + '</p><p class="d-s">' + (g >= 0 ? '+' : '') + n0(g) + ' depuis le 01/12 (estimation)</p>'; }).join('') + '</div></div></section>';
+    var ser = function (i) { return function (j, z) { return Math.round(i[j + z] || 0); }; }, act = (D.pubs.actives || []).filter(function (x) { return x.k === 'villas'; });
+    var deb = o.pubs.filter(function (r) { return r[4] > 0; }).map(function (r) { return r[0]; }).sort()[0];
+    var mz = [MA, EU].map(function (z) { return o.z[z]; }), l2 = function (nom, f) { return '<tr><td>' + nom + '</td>' + mz.map(function (x) { return '<td>' + f(x) + '</td>'; }).join('') + '</tr>'; };
+    var h = '<section><h2>L’essentiel ' + dm + '<i>.</i></h2><p class="d-sub">' + (act.length && o.m === auj().slice(0, 7) ? 'En ligne en ce moment : ' + act.map(function (x) { return 'pubs ' + x.z + (x.budget ? ' (' + eur(x.budget) + ' par jour)' : ''); }).join(' et ') + '.' : deb && deb.slice(8) !== '01' ? 'Les pubs villas ont démarré le ' + jm(deb) + '.' : 'Pubs et rendez-vous des villas.') + '</p>' +
+      '<p class="d-gt">Tes pubs</p><div class="d-g4">' + kpi('Dépense pub', eur(t.dep), t.jours ? eur(t.dep / t.jours) + ' par jour de diffusion' : '') + kpi('Clics sur le lien', n0(t.clics), pct1(t.clics, t.aff) + ' des affichages') + kpi('Leads', n0(t.leads), 'dont ' + n0(t.leadsPub) + ' venus des pubs') + kpi('Coût par lead', eur(t.cpl, 2), 'Maroc ' + eur(o.z.Maroc.cpl, 2) + '<br>Europe ' + eur(o.z.Europe.cpl, 2)) + '</div>' +
+      '<p class="d-gt">Tes rendez-vous</p><div class="d-g4">' + kpi('R1 réservés', n0(t.r1), (function () { var an = o.r1.filter(function (x) { return x[3] === 'annule'; }).length, av = t.r1 - t.passes - an; return av ? n0(av) + ' encore à venir' : an ? 'dont ' + pl(an, 'annulé') : ''; })()) + kpi('R1 honorés', pct(t.hon, t.passes), t.hon + ' sur ' + t.passes + ' déjà passés') + kpi('R2 pris', n0(o.r2.length), 'dans le mois, ' + fait(o.r2) + ' déjà faits') + kpi('Visites prises', n0(o.r3.length), 'dans le mois, ' + fait(o.r3) + ' déjà faites') + '</div>' +
+      '<div class="d-g2" style="margin-top:14px">' + colonnes('c-dep', 'Dépense par jour, en euros', jours, ser(iD), '€', [MA, EU]) + colonnes('c-lead', 'Leads par jour', jours, ser(iL), '', [MA, EU, 'Autre']) + '</div></section>' +
+      '<section><h2>Maroc et Europe, jusqu’à la vente<i>.</i></h2><p class="d-sub">Ce que deviennent les personnes amenées par chaque campagne en ' + nm + '.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th><th><span class="d-sw" style="background:var(--ma)"></span>Pubs Maroc</th><th><span class="d-sw" style="background:var(--eu)"></span>Pubs Europe</th></tr></thead><tbody>' +
+      l2('Dépense', function (x) { return eur(x.dep); }) + l2('Leads', function (x) { return n0(x.leads); }) + l2('Leads qui réservent un R1', function (x) { return pct(x.leadsR1, x.leads); }) + l2('R1 réservés', function (x) { return n0(x.r1); }) + l2('R1 honorés<small>sur les R1 déjà passés</small>', function (x) { return pct(x.hon, x.passes) + '<small>' + x.hon + ' sur ' + x.passes + '</small>'; }) +
+      l2('Passés en R2<small>parmi ces R1</small>', function (x) { return n0(x.r2); }) + l2('Visites prises<small>parmi ces R1</small>', function (x) { return n0(x.r3); }) + l2('Contrats signés<small>parmi ces R1</small>', function (x) { return n0(x.sig); }) + '</tbody></table></div></section>' +
+      '<section><h2>Les visuels qui amènent des R1<i>.</i></h2><p class="d-sub">Classés par nombre de R1 réservés par les leads ' + dm + '.</p><div class="d-card">' + legende(LZ) +
+      (V.length ? V.map(function (x) { return '<div class="d-row"><span>' + esc(x.n) + '</span>' + seg([[x.r.Maroc, C.Maroc, MA], [x.r.Europe, C.Europe, EU]], mv) + '<b>' + x.t + ' R1</b><small>' + pl(x.l, 'lead') + ' · ' + eur(x.dep) + ' dépensés · ' + (x.l ? eur(x.dep / x.l, 2) + ' par lead' : 'aucun lead') + '</small></div>'; }).join('') : '<p class="d-vide">Aucune pub ce mois-ci.</p>') + '</div></section>';
+    return h + rdv(o) + organique(o) + reseaux();
+  }
+  function organique(o) {
+    var s = {}, L = {}, aide = { 'Page rouverte plus tard': 'page restée ouverte, puis consultée à nouveau', 'Retour depuis le calendrier': 'après l’écran de réservation' };
+    (D.pubs.sources || []).forEach(function (r) { if (r[0].slice(0, 7) === o.m && r[1] !== 'Pubs') s[r[1]] = (s[r[1]] || 0) + r[2]; });
+    o.leads.forEach(function (r) { if (r[1] === 'autre') { var n = r[6] || 'Accès direct'; L[n] = (L[n] || 0) + r[5]; if (!s[n]) s[n] = 0; } });
+    // Les sources à 2 visiteurs ou moins, sans lead, sont regroupées et nommées.
+    var pt = Object.keys(s).filter(function (x) { return s[x] <= 2 && !L[x]; }); if (pt.length > 1) { var nom = 'Autres'; aide[nom] = pt.sort().join(', '); s[nom] = somme(pt, function (x) { return s[x]; }); pt.forEach(function (x) { delete s[x]; }); }
+    var k = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; }), mx = Math.max.apply(null, k.map(function (x) { return s[x]; }).concat([1])), tv = somme(k, function (x) { return s[x]; }), tl = somme(Object.keys(L), function (x) { return L[x]; });
+    return '<section><h2>L’organique<i>.</i></h2><p class="d-sub">Ce qui arrive sur la page villas sans publicité en ' + nomMois(o.m) + ' : ' + pl(tv, 'visiteur') + ' et ' + pl(tl, 'lead') + '.</p><div class="d-card">' + (k.length ? '<div class="d-src"><span>D’où ils viennent</span><span></span><span>Visiteurs</span><span>Leads</span></div>' + k.map(function (x) { return '<div class="d-src"><span>' + esc(x) + (aide[x] ? '<small style="display:block;color:var(--color-fg-muted);font-size:12px">' + aide[x] + '</small>' : '') + '</span><span><i class="d-bar" style="width:' + Math.max(s[x] / mx * 100, 1) + '%"></i></span><b>' + n0(s[x]) + '</b><b>' + (L[x] || 0) + '</b></div>'; }).join('') : '<p class="d-vide">Aucun visiteur hors pub ce mois-ci.</p>') + '</div></section>';
+  }
+  function reseaux() {
+    var ab = (D.auto && D.auto.datasets && D.auto.datasets.abonnes) || [], v = D.pubs.abonnes || {}, une = function (nom, logo, coul, re, act) {
+      var b = ab.filter(function (r) { return re.test(r.reseau); })[0]; if (!b) return ''; var a = act || b.aujourdhui, g = a - b.au_01_12;
+      return '<div class="d-net" style="border-top-color:' + coul + '"><p class="n">' + logo + nom + '</p><p class="p">' + (g >= 0 ? '+' : '') + n0(g) + '</p><p class="t">abonnés depuis le 1er décembre</p><p class="j"><span>' + n0(b.au_01_12) + ' → <strong style="color:var(--color-fg)">' + n0(a) + '</strong></span><b>' + (g >= 0 ? '+' : '') + pct1(g, b.au_01_12) + '</b></p></div>'; };
+    var x = une('Instagram', IG, '#D62976', /insta/i, v.instagram) + une('Facebook', FB, '#1877F2', /facebook/i, v.facebook);
+    return x ? '<section class="d-res"><h2>Tes pubs font aussi grossir tes réseaux<i>.</i></h2><p class="d-sub">Chaque pub montre Ethic Invest à de nouvelles personnes, et une partie s’abonne.</p><div class="d-g2">' + x + '</div><p class="d-note">Point de départ au 1er décembre estimé à partir des gains par jour affichés par Meta. Pubs et publications confondues.</p></section>' : '';
   }
   function pct1(a, b) { return b ? (a / b * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '\u00a0%' : '–'; }
 
   function statuts(r) { return Object.keys(S).map(function (k) { return [r.filter(function (x) { return x[3] === k; }).length, S[k][1], S[k][0], S[k][2]]; }); }
-  function rdv(p, o) {
+  function rdv(o) {
     var cartes = QUI.map(function (q) {
       var r = o.r1.filter(function (x) { return x[2] === q; }), h = r.filter(function (x) { return x[3] === 'honore'; }), h2 = h.filter(function (x) { return x[7] && x[7] !== 'annule'; }), no = r.filter(function (x) { return x[3] === 'non_honore'; }).length;
       var or = { Maroc: 0, Europe: 0, Autre: 0 }; r.forEach(function (x) { or[x[4] === 'autre' ? 'Autre' : zone(x[5])]++; });
-      var v = o.r3.filter(function (x) { return x[1] === q; }).length;
       return '<div class="d-card"><h3 style="font-size:18px;margin-bottom:2px">' + q + '</h3><p class="d-v">' + r.length + ' R1</p>' +
-        '<p class="d-lab"><span>D’où ils viennent</span><span>Maroc ' + pct(or.Maroc, r.length) + ' · Europe ' + pct(or.Europe, r.length) + '</span></p>' + (r.length ? seg([[or.Maroc, C.Maroc, 'Pubs Maroc'], [or.Europe, C.Europe, 'Pubs Europe'], [or.Autre, C.Autre, 'Reciblage ou hors pub', 's']]) : '') +
+        '<p class="d-lab"><span>D’où ils viennent</span><span>Maroc ' + pct(or.Maroc, r.length) + ' · Europe ' + pct(or.Europe, r.length) + '</span></p>' + (r.length ? seg([[or.Maroc, C.Maroc, 'Pubs Maroc'], [or.Europe, C.Europe, 'Pubs Europe'], [or.Autre, C.Autre, 'Hors pub', 's']]) : '') +
         '<p class="d-lab"><span>Où ils en sont</span><span>' + pct(no, h.length + no) + ' non honorés</span></p>' + (r.length ? seg(statuts(r)) : '') +
-        '<p class="d-taux"><b>' + pct(h2.length, h.length) + '</b><span>de ses R1 honorés passent en R2<br>(' + h2.length + ' sur ' + h.length + ')' + (v ? ' · ' + pl(v, 'visite') + ' prise' + (v > 1 ? 's' : '') : '') + '</span></p></div>';
+        '<p class="d-taux"><b>' + pct(h2.length, h.length) + '</b><span>de ses R1 honorés passent en R2<br>(' + h2.length + ' sur ' + h.length + ')</span></p></div>';
     }).join('');
-    var a = ['avant', 'pendant', 'apres'].map(function (k) { return calc(PER[k][1]()); });
-    var tx = QUI.map(function (q) { return '<tr><td>' + q + '</td>' + a.map(function (x) { var h = x.r1.filter(function (r) { return r[2] === q && r[3] === 'honore'; }), y = h.filter(function (r) { return r[7] && r[7] !== 'annule'; }).length; return '<td>' + pct(y, h.length) + '<small>' + y + ' sur ' + h.length + '</small></td>'; }).join('') + '</tr>'; }).join('');
+    var M = moisListe().slice(-4), a = M.map(calc), tx = QUI.map(function (q) { return '<tr><td>' + q + '</td>' + a.map(function (x) { var h = x.r1.filter(function (r) { return r[2] === q && r[3] === 'honore'; }), y = h.filter(function (r) { return r[7] && r[7] !== 'annule'; }).length; return '<td>' + pct(y, h.length) + '<small>' + y + ' sur ' + h.length + '</small></td>'; }).join('') + '</tr>'; }).join('');
     var et = D.crm.etapes.filter(function (e) { return e.p === etat.pipe; }), P = D.crm.pipeline.filter(function (r) { return r[0] === etat.pipe; });
     var nb = function (e, q) { return somme(P.filter(function (r) { return r[1] === e && (q === '*' ? QUI.indexOf(r[2]) < 0 : r[2] === q); }), function (r) { return r[5]; }); };
-    var mp = Math.max.apply(null, et.map(function (e) { return somme(P.filter(function (r) { return r[1] === e.e; }), function (r) { return r[5]; }); }).concat([1]));
-    var CP = ['#162A7A', '#7C93E8', '#CBD5E1'], tousP = function (e) { return somme(D.crm.pipeline.filter(function (r) { return r[1] === e; }), function (r) { return r[5]; }); };
-    return '<section><h2>Les R1, conseiller par conseiller<i>.</i></h2><p class="d-sub">R1 pris pendant la période, d’après la campagne qui a amené chaque personne.</p>' + legende(LZA) + legende(Object.keys(S).map(function (k) { return [S[k][0], S[k][1]]; })) + '<div class="d-g2">' + cartes + '</div></section>' +
-      '<section><h2>Le passage de R1 à R2<i>.</i></h2><p class="d-sub">Part des R1 honorés suivis d’un R2, selon la date de réservation du R1.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th><th>Avant le webi</th><th>Semaine du webi</th><th>Après</th></tr></thead><tbody>' + tx + '</tbody></table></div></section>' +
-      '<section><h2>R2, visites et ventes<i>.</i></h2><p class="d-sub">R2 et visites pris pendant la période. Contrats : total à ce jour.</p><div class="d-g">' +
-      [['R2 pris', o.r2], ['Visites prises', o.r3]].map(function (x) { var c = function (s) { return x[1].filter(function (r) { return r[2] === s; }).length; }; return kpi(x[0], x[1].length, c('honore') + ' faits · ' + c('a_venir') + ' à venir<br>' + c('non_honore') + ' non honorés · ' + c('annule') + ' annulés').replace(' faits', x[0] === 'R2 pris' ? ' faits' : ' faites').replace('honorés', x[0] === 'R2 pris' ? 'honorés' : 'honorées').replace('annulés', x[0] === 'R2 pris' ? 'annulés' : 'annulées'); }).join('') +
-      kpi('Unités validées', tousP('Unité validée + RIB envoyé'), 'RIB envoyé') + kpi('Contrats signés', tousP('Contrat signé'), 'depuis le début') + '</div></section>' +
-      '<section><h2>Où en est chaque dossier<i>.</i></h2><p class="d-sub">Situation du pipeline en ce moment, quelle que soit la période choisie.</p><div class="d-card"><div class="d-per" style="padding:0 0 14px" id="d-pipe">' + ['Villas', 'Ventes'].map(function (x) { return '<button type="button" data-pipe="' + x + '" aria-pressed="' + (x === etat.pipe) + '">' + (x === 'Villas' ? 'Villas Marrakech' : 'Autres projets et webi') + '</button>'; }).join('') + '</div>' +
+    var mp = Math.max.apply(null, et.map(function (e) { return somme(P.filter(function (r) { return r[1] === e.e; }), function (r) { return r[5]; }); }).concat([1])), CP = ['#162A7A', '#7C93E8', '#CBD5E1'];
+    return '<section><h2>Les R1, conseiller par conseiller<i>.</i></h2><p class="d-sub">R1 villas réservés en ' + nomMois(o.m) + '.</p>' + legende(LZA) + legende(Object.keys(S).map(function (k) { return [S[k][0], S[k][1]]; })) + '<div class="d-g2">' + cartes + '</div></section>' +
+      '<section><h2>Le passage de R1 à R2<i>.</i></h2><p class="d-sub">Part des R1 honorés suivis d’un R2, selon le mois de réservation du R1.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th>' + M.map(function (m) { var n = nomMois(m).split(' ')[0]; return '<th>' + n.charAt(0).toUpperCase() + n.slice(1) + '</th>'; }).join('') + '</tr></thead><tbody>' + tx + '</tbody></table></div></section>' +
+      '<section><h2>Où en est chaque dossier<i>.</i></h2><p class="d-sub">Situation du pipeline en ce moment, tous mois confondus.</p><div class="d-card"><div class="d-per" style="padding:0 0 14px" id="d-pipe">' + ['Villas', 'Ventes'].map(function (x) { return '<button type="button" data-pipe="' + x + '" aria-pressed="' + (x === etat.pipe) + '">' + (x === 'Villas' ? 'Villas Ouled Hassoun' : 'Autres projets') + '</button>'; }).join('') + '</div>' +
       legende([['Rachid', CP[0]], ['Wassyl', CP[1]], ['Sans conseiller', CP[2]]]) + et.map(function (e) { var x = [nb(e.e, 'Rachid'), nb(e.e, 'Wassyl'), nb(e.e, '*')], t = x[0] + x[1] + x[2]; return '<div class="d-row"><span>' + esc(e.e) + '</span>' + (t ? seg([[x[0], CP[0], 'Rachid'], [x[1], CP[1], 'Wassyl'], [x[2], CP[2], 'Sans conseiller']], mp) : '<span></span>') + '<b>' + t + '</b></div>'; }).join('') + '</div></section>';
   }
 
-  function webi() {
-    var W = D.pubs.pubs.filter(function (r) { return r[1] === 'webi'; }), dep = somme(W, function (r) { return r[4]; }), ins = somme(W, function (r) { return r[7]; });
-    var c = function (id) { return ((D.auto && D.auto.chiffres) || []).filter(function (x) { return x.id === id; })[0]; }, r1 = c('rdv_r1'), hon = r1 && /(\d+) déjà honorés/.exec(r1.periode || '');
-    var bil = (D.jeux.bilan_webi || [])[0] || {}, tot = D.inscrits, parA = [MA, EU, 'Reciblage'].map(function (z) { var w = W.filter(function (r) { return r[2] === z; }), d = somme(w, function (r) { return r[4]; }), l = somme(w, function (r) { return r[7]; }); return '<tr><td>' + z + '</td><td>' + eur(d) + '</td><td>' + n0(l) + '</td><td>' + (l ? eur(d / l, 2) : '–') + '</td></tr>'; }).join('');
-    var R = D.jeux.realisations || [], th = {}; R.forEach(function (r) { (th[r.theme] = th[r.theme] || []).push(r); });
-    return '<section><h2>Le webinaire du 10 décembre<i>.</i></h2><p class="d-sub">« Comment investir dans l’immobilier au Maroc sans Ribâa ». Bilan archivé.</p><div class="d-g">' +
-      kpi('Inscrits', tot ? n0(tot) : '–', 'personnes dans le CRM') + kpi('Présents au direct', bil.presents ? n0(bil.presents) : '–', bil.presents ? pct1(bil.presents, bil.inscrits_salle) + ' des inscrits de la salle' : '') + kpi('Dépense pub', eur(dep), 'du 03/12 au 10/12') + kpi('Coût par inscription', eur(dep / ins, 2), n0(ins) + ' inscriptions comptées par Meta') + kpi('R1 pris par les inscrits', r1 ? r1.valeur : '–', hon ? hon[1] + ' honorés' : '') + '</div>' +
-      '<div class="d-card d-x"><h3>Par audience</h3><table class="d-t"><thead><tr><th>Pubs</th><th>Dépense</th><th>Inscriptions</th><th>Coût</th></tr></thead><tbody>' + parA + '</tbody></table></div>' +
-      '<div class="d-card d-det"><details><summary>Ce que MorningWay a mis en place (' + R.length + ' actions)</summary>' + Object.keys(th).map(function (t) { return '<h3 style="margin:12px 0 6px">' + esc(t) + '</h3><ul>' + th[t].map(function (r) { return '<li>' + esc(r.texte) + '</li>'; }).join('') + '</ul>'; }).join('') + '</details></div></section>';
-  }
-
-  // Onglet MorningWay.
+  // Bloc MorningWay.
   function mw() {
-    var l = ['avant', 'apres'].map(function (k) { var x = calc(PER[k][1]()), f = function (z) { var y = x.r1.filter(function (r) { return r[4] === 'villas' && r[5] === z; }), h = y.filter(function (r) { return r[3] === 'honore'; }).length; return '<td>' + (y.length ? eur(x.z[z].dep / y.length, 2) : '–') + '<small>' + (h ? eur(x.z[z].dep / h, 2) + ' par R1 honoré' : '') + '</small></td>'; }; return '<tr><td>' + PER[k][0] + '</td>' + f(MA) + f(EU) + '</tr>'; }).join('');
+    var l = moisListe().slice(-4).map(function (m) { var x = calc(m), f = function (z) { var y = x.r1.filter(function (r) { return r[4] === 'villas' && r[5] === z; }), h = y.filter(function (r) { return r[3] === 'honore'; }).length; return '<td>' + (y.length ? eur(x.z[z].dep / y.length, 2) : '–') + '<small>' + (h ? eur(x.z[z].dep / h, 2) + ' par R1 honoré' : '') + '</small></td>'; }; return '<tr><td>' + nomMois(m) + '</td>' + f(MA) + f(EU) + '</tr>'; }).join('');
     var ax = (D.jeux.axes || []).slice().sort(function (a, b) { return a.ordre - b.ordre; });
-    return '<section><h2>Coût par R1, pubs villas<i>.</i></h2><p class="d-sub">🔒 Visible par MorningWay seulement.</p><div class="d-card d-ag d-x"><table class="d-t"><thead><tr><th></th><th>Maroc</th><th>Europe</th></tr></thead><tbody>' + l + '</tbody></table></div></section>' +
-      '<section><h2>Axes d’amélioration<i>.</i></h2><p class="d-sub">🔒 Pour le prochain webinaire, par ordre de priorité.</p><div class="d-card d-ag"><ol class="d-ol">' + ax.map(function (r) { return '<li value="' + Number(r.ordre) + '">' + esc(r.texte) + '</li>'; }).join('') + '</ol></div></section>';
+    return '<section><h2>🔒 Réservé à MorningWay<i>.</i></h2><p class="d-sub">Rachid ne voit pas cette partie.</p><div class="d-card d-ag d-x"><h3>Coût par R1, pubs villas</h3><table class="d-t"><thead><tr><th></th><th>Maroc</th><th>Europe</th></tr></thead><tbody>' + l + '</tbody></table></div>' +
+      '<div class="d-card d-ag d-det"><details><summary>Axes d’amélioration (' + ax.length + ')</summary><ol class="d-ol">' + ax.map(function (r) { return '<li value="' + Number(r.ordre) + '">' + esc(r.texte) + '</li>'; }).join('') + '</ol></details></div></section>';
   }
 
-  function frais() {
-    var el = $('#d-frais'); if (!D) return;
-    var min = Math.max(0, Math.round((Date.now() - Date.parse(D.crm.maj)) / 60000)), minP = Math.round((Date.now() - Date.parse(D.pubs.maj)) / 60000);
-    var dit = function (m) { return m < 1 ? 'à l’instant' : m < 60 ? 'il y a ' + m + ' min' : m < 2880 ? 'il y a ' + Math.floor(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' jours'; };
-    var al = min > 30 || minP > 180; el.classList.toggle('alerte', al);
-    el.lastElementChild.textContent = (al ? 'Mise à jour en retard. ' : '') + 'Rendez-vous et leads : ' + dit(min) + ' · Pubs : ' + dit(minP);
-  }
   function rendre() {
-    if (!D) return; var p = PER[etat.per][1](), sansPer = etat.tab === 'webi' || etat.tab === 'mw';
-    document.querySelectorAll('.d-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === etat.tab); });
-    document.querySelectorAll('[data-pan]').forEach(function (x) { x.hidden = x.dataset.pan !== etat.tab; });
-    $('#d-per').hidden = $('#d-quand').hidden = sansPer;
-    $('#d-per').innerHTML = Object.keys(PER).map(function (k) { return '<button type="button" data-per="' + k + '" aria-pressed="' + (k === etat.per) + '">' + PER[k][0] + '</button>'; }).join('');
-    $('#d-quand').textContent = 'Du ' + jm(p[0]) + ' au ' + jm(p[1]) + (p[1] === auj() ? ' (aujourd’hui)' : '');
-    charts = []; var ouvert = pan(etat.tab).querySelector('details[open]'), o = sansPer ? null : calc(p);
-    pan(etat.tab).innerHTML = { vue: vue, acq: acq, rdv: rdv, webi: webi, mw: mw }[etat.tab](p, o);
-    if (ouvert) { var dd = pan(etat.tab).querySelector('details'); if (dd) dd.open = true; }
-    charts.forEach(tracer); frais();
-    try { localStorage.setItem('mw_ei_vue2', JSON.stringify(etat)); } catch (e) {}
+    if (!D) return; var M = moisListe(); if (M.indexOf(etat.mois) < 0) etat.mois = M[M.length - 1];
+    var js = listeJours(etat.mois), nm = nomMois(etat.mois), ouvert = !!document.querySelector('#d-mw details[open]');
+    $('#d-per').innerHTML = M.map(function (m) { var n = nomMois(m); return '<button type="button" data-mois="' + m + '" aria-pressed="' + (m === etat.mois) + '">' + n.charAt(0).toUpperCase() + n.slice(1) + '</button>'; }).join('');
+    $('#d-quand').textContent = 'Du 1er au ' + js[js.length - 1].slice(8) * 1 + ' ' + nm.split(' ')[0] + (etat.mois === auj().slice(0, 7) ? ', aujourd’hui compris' : '');
+    charts = []; eco(); $('#d-direct').innerHTML = direct(); $('#d-page').innerHTML = page(calc(etat.mois));
+    var b = $('#d-mw'); if (b) { b.innerHTML = mw(); if (ouvert) b.querySelector('details').open = true; }
+    charts.forEach(tracer);
   }
   $('.d').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    if (b.dataset.tab) { etat.tab = b.dataset.tab; rendre(); var n = $('.d-nav'); if (window.scrollY > n.offsetTop) window.scrollTo(0, n.offsetTop); b.scrollIntoView({ inline: 'center', block: 'nearest' }); }
-    else if (b.dataset.per) { var s = $('#d-per').scrollLeft; etat.per = b.dataset.per; rendre(); $('#d-per').scrollLeft = s; }
+    if (b.dataset.mois) { etat.mois = b.dataset.mois; rendre(); var n = $('.d-mois'); if (window.scrollY > n.offsetTop) window.scrollTo(0, n.offsetTop); }
     else if (b.dataset.pipe) { etat.pipe = b.dataset.pipe; rendre(); }
-    else if (b.id === 'd-comme') { comme = !comme; b.textContent = comme ? 'Revenir à la vue MorningWay' : 'Voir comme Rachid'; $('.d-tabs .ag').hidden = comme; if (comme && etat.tab === 'mw') etat.tab = 'vue'; rendre(); }
+    else if (b.id === 'd-comme') { comme = !comme; b.textContent = comme ? 'Revenir à la vue MorningWay' : 'Voir comme Rachid'; $('#d-mw').hidden = comme; }
   });
   var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(function () { charts.forEach(tracer); }, 150); });
-  setInterval(frais, 30000);
+  setInterval(function () { if (D) eco(); }, 20000);
   window.eiRendre = function (d) { D = d; rendre(); };
 })();
 </script>
@@ -434,13 +445,13 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   function appliquer(j) {
     if (!j || !j.crm || !j.pubs) return;
     D.crm = j.crm; D.pubs = j.pubs; if (j.auto) D.auto = j.auto;
-    var b = D.auto && D.auto.base; if (b && b.total && j.values) D.inscrits = b.total + j.values.length - 1;
     window.eiRendre(D);
   }
+  // rapide : derniers chiffres gardés par la feuille (2 à 3 s). Sinon, relecture des outils (jusqu'à 10 s).
+  function lireFlux(rapide) { return fetch(LIVE_URL + '?v=2' + (rapide ? '&r=1' : '') + '&t=' + token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.crm) { D.vu = new Date().toISOString(); appliquer(j); } }); }
   function chargerDirect() {
     if (!token || enCours || document.hidden) return; enCours = true;
-    fetch(LIVE_URL + '?v=2&t=' + token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(appliquer)
-      .catch(function (e) { console.warn('direct', e); }).then(function () { enCours = false; });
+    lireFlux(false).catch(function (e) { console.warn('direct', e); }).then(function () { enCours = false; });
   }
 
   // Connexion : le mot de passe déverrouille la clé des données (rien n'est vérifié côté serveur).
@@ -466,8 +477,8 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     var s = root.querySelector('script'), code = s.textContent; s.remove(); (new Function(code))();
     document.getElementById('mw-foot').hidden = false;
     document.getElementById('mw-maj').textContent = 'Page publiée le ' + bundle.publie;
-    D = { jeux: bundle.datasets }; appliquer(bundle.flux);
-    chargerDirect(); setInterval(chargerDirect, 60000); document.addEventListener('visibilitychange', chargerDirect);
+    D = { jeux: bundle.datasets, vu: bundle.publieIso }; appliquer(bundle.flux);
+    lireFlux(true).catch(function () {}).then(chargerDirect); setInterval(chargerDirect, 60000); document.addEventListener('visibilitychange', chargerDirect);
   }
   function deverrouiller(ident, mdp) {
     return fetch('acces.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (acces) {
