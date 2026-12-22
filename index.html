@@ -150,6 +150,12 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .d-ch { position: relative; }
 .d-ch svg { display: block; width: 100%; height: auto; overflow: visible; }
 .d-ch text { font-size: 11.5px; fill: var(--color-fg-muted); font-family: inherit; }
+.d-bulle { position: fixed; pointer-events: none; background: #fff; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; line-height: 1.3; z-index: 20; min-width: 170px; max-width: calc(100vw - 16px); box-shadow: 0 8px 24px rgba(15,23,42,.25); }
+.d-bulle b { display: block; margin: 0 0 6px; }
+.d-bulle p { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; white-space: nowrap; }
+.d-bulle i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.d-bulle strong { margin-left: auto; padding-left: 16px; font-variant-numeric: tabular-nums; } .d-bulle em { font-style: normal; color: #64748B; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+[data-tip] { cursor: default; } .d-row[data-tip]:hover { background: #F1F5F9; box-shadow: 0 0 0 6px #F1F5F9; border-radius: 2px; }
 .d-tip { position: absolute; pointer-events: none; background: #0F172A; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; z-index: 3; transform: translate(-50%, -100%); }
 .d-foot summary, .d-det summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 14px; }
 .d-foot { font-size: 13px; color: var(--color-fg-muted); }
@@ -202,6 +208,15 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .d-net .t { font-size: 14px; margin-top: 2px !important; }
 .d-net .j { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--color-fg-muted); margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--color-border-line); }
 .d-net .j b { color: #15803D; }
+.d-vis { display: grid; grid-template-columns: 62px 1fr 74px; gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--color-border-line); font-size: 14px; }
+.d-vis:first-of-type { border-top: 0; }
+.d-vis .im { grid-row: 1 / 4; width: 62px; height: 110px; border-radius: 10px; object-fit: cover; background: #E2E8F0; display: block; }
+.d-vis .nm { font-weight: 700; font-size: 15px; grid-column: 2; align-self: end; }
+.d-vis > b { grid-column: 3; text-align: right; font-size: 17px; font-variant-numeric: tabular-nums; align-self: end; white-space: nowrap; }
+.d-vis .br { grid-column: 2 / 4; } .d-vis .d-seg { height: 18px; }
+.d-vis small { grid-column: 2 / 4; color: var(--color-fg-muted); font-size: 12.5px; align-self: start; }
+.d-net .g { margin-top: 16px; } .d-net .gt { font-size: 13px; font-weight: 600; margin: 0 0 6px !important; }
+.d-t .d-tt td { text-align: left; font-weight: 700; font-size: 13.5px; color: #162A7A; padding-top: 16px; } .d-t tbody .d-tt:first-child td { border-top: 0; padding-top: 4px; }
 .d-ag-z { border-top: 2px dashed #2446C6; padding-top: 26px; }
 @media (max-width: 900px) { .d-eco { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .d-g4 { grid-template-columns: 1fr 1fr; gap: 10px; } }
@@ -280,10 +295,12 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   function legende(l) { return '<p class="d-leg">' + l.map(function (x) { return '<span><span class="d-sw" style="background:' + x[1] + '"></span>' + x[0] + '</span>'; }).join('') + '</p>'; }
   var LZ = [['Pubs Maroc', C.Maroc], ['Pubs Europe', C.Europe]], LZA = LZ.concat([['Hors pub', C.Autre]]);
   // parts : [valeur, couleur, nom, classe] ; max : largeur de référence
-  function seg(parts, max) {
+  // Détail au survol ou au toucher : titre, puis chaque part avec sa couleur, son nombre et son pourcentage.
+  function bulle(titre, parts) { return ' data-tip="' + esc(JSON.stringify([titre, parts.map(function (p) { return [p[2], p[0], p[1]]; })])) + '"'; }
+  function seg(parts, max, titre) {
     var t = somme(parts, function (p) { return p[0]; }), w = max ? t / max * 100 : 100;
-    return '<div class="d-seg" style="width:' + Math.max(w, 1.5) + '%">' + parts.filter(function (p) { return p[0]; }).map(function (p) {
-      return '<span class="' + (p[3] || '') + '" style="flex:' + p[0] + ';background:' + p[1] + '" title="' + esc(p[2]) + ' : ' + p[0] + '">' + (!max && p[0] / t > .07 ? p[0] : '') + '</span>'; }).join('') + '</div>';
+    return '<div class="d-seg"' + (titre ? bulle(titre, parts) : '') + ' style="width:' + Math.max(w, 1.5) + '%">' + parts.filter(function (p) { return p[0]; }).map(function (p) {
+      return '<span class="' + (p[3] || '') + '" style="flex:' + p[0] + ';background:' + p[1] + '">' + (!max && p[0] / t > .07 ? p[0] : '') + '</span>'; }).join('') + '</div>';
   }
 
   // Colonnes empilées par jour, Maroc puis Europe (puis hors pub), avec infobulle au survol et au toucher.
@@ -309,6 +326,28 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       tip.hidden = false; tip.style.left = Math.min(Math.max(g + (i + .5) * bw, 70), W - 70) + 'px'; tip.style.top = Math.max(y(tot[i]) - 6, 70) + 'px';
     };
     el.onpointerleave = function () { tip.hidden = true; };
+  }
+  // Courbe : points [jour, valeur] placés à leur vraie date. zero : l'axe part de 0. sinon il est serré sur les valeurs.
+  var courbes = [];
+  function courbe(id, pts, coul, unite, zero, ronds) { courbes.push([id, pts, coul, unite, zero, ronds]); return '<div class="d-ch g" id="' + id + '"></div>'; }
+  function tracerCourbe(c) {
+    var el = document.getElementById(c[0]), P = c[1]; if (!el || !P.length) return; var W = Math.max(el.clientWidth, 220), H = 150, g = 8, d = 10, bas = 22, haut = 20;
+    var t = P.map(function (p) { return Date.parse(p[0]); }), t0 = t[0], t1 = Math.max(t[t.length - 1], t0 + 864e5), v = P.map(function (p) { return p[1]; }), mx = Math.max.apply(null, v), mn = c[4] ? 0 : Math.min.apply(null, v), e = mx - mn || 1; if (!c[4]) { mn -= e * .15; e = mx - mn; }
+    var x = function (i) { return g + (W - g - d) * (t[i] - t0) / (t1 - t0); }, y = function (q) { return haut + (H - haut - bas) * (1 - (q - mn) / e); }, L = P.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(''), fin = P.length - 1, im = v.indexOf(mx);
+    var ancre = function (q) { return q < 40 ? 'start' : q > W - 40 ? 'end' : 'middle'; }, s = '<line x1="' + g + '" x2="' + (W - d) + '" y1="' + (H - bas) + '" y2="' + (H - bas) + '" stroke="#E2E8F0"/>';
+    s += '<path d="' + L + 'L' + x(fin).toFixed(1) + ' ' + (H - bas) + 'L' + x(0).toFixed(1) + ' ' + (H - bas) + 'Z" fill="' + c[2] + '" opacity=".12"/><path d="' + L + '" fill="none" stroke="' + c[2] + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    P.forEach(function (p, i) { if (c[5] || i === im || i === fin) s += '<circle cx="' + x(i) + '" cy="' + y(p[1]) + '" r="4.5" fill="' + c[2] + '" stroke="#fff" stroke-width="2"/>'; });
+    s += '<text x="' + x(im) + '" y="' + (y(mx) - 9) + '" text-anchor="' + ancre(x(im)) + '" style="font-weight:700;fill:#0F172A;font-size:12.5px">' + (c[4] ? '+' : '') + n0(mx) + '</text>';
+    if (c[5]) P.forEach(function (p, i) { if (i !== im) s += '<text x="' + x(i) + '" y="' + (y(p[1]) - 9) + '" text-anchor="' + ancre(x(i)) + '">' + n0(p[1]) + '</text>'; });
+    s += '<text x="' + g + '" y="' + (H - 5) + '">' + jm(P[0][0]) + '</text><text x="' + (W - d) + '" y="' + (H - 5) + '" text-anchor="end">' + jm(P[fin][0]) + '</text>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c[3]) + ' du ' + jm(P[0][0]) + ' au ' + jm(P[fin][0]) + '">' + s + '<line class="cur" y1="' + haut + '" y2="' + (H - bas) + '" stroke="#94A3B8" stroke-dasharray="3 3" visibility="hidden"/></svg><div class="d-tip" hidden></div>';
+    var tip = el.querySelector('.d-tip'), cur = el.querySelector('.cur');
+    el.onpointermove = el.onpointerdown = function (ev) {
+      var b = el.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width, k = 0; P.forEach(function (p, i) { if (Math.abs(x(i) - px) < Math.abs(x(k) - px)) k = i; });
+      tip.innerHTML = '<b>' + jm(P[k][0]) + '</b> : ' + (c[4] ? '+' : '') + n0(P[k][1]) + ' ' + c[3]; tip.hidden = false; tip.style.left = Math.min(Math.max(x(k), 80), W - 80) + 'px'; tip.style.top = Math.max(y(P[k][1]) - 10, 34) + 'px';
+      cur.setAttribute('x1', x(k)); cur.setAttribute('x2', x(k)); cur.setAttribute('visibility', 'visible');
+    };
+    el.onpointerleave = function () { tip.hidden = true; cur.setAttribute('visibility', 'hidden'); };
   }
   function listeJours(m) { var l = [], j = m + '-01', f = auj(); while (j.slice(0, 7) === m && j <= f) { l.push(j); j = plus(j, 1); } return l; }
   function depuis(iso) { var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 1 ? 'à l’instant' : m < 60 ? 'il y a ' + m + ' min' : m < 2880 ? 'il y a ' + Math.floor(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' jours'; }
@@ -342,12 +381,13 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   }
   function fait(l) { return l.filter(function (r) { return r[2] === 'honore'; }).length; }
 
+  function cleVisuel(v) { return (/REEL\d+_HOOK\d+/i.exec(v || '') || [String(v || '').replace(/ - Copie.*/, '')])[0].toUpperCase(); }
   function nomVisuel(v) { var m = /REEL(\d+)_HOOK(\d+)/i.exec(v || ''); return m ? 'Reel ' + m[1] + ', accroche ' + m[2] : String(v || '').replace(/ - Copie.*/, '').replace(/^EI_(MARRAKECH_)?/, '').replace(/_/g, ' ').toLowerCase(); }
   function page(o) {
-    var t = o.z.T, dm = deMois(o.m), nm = nomMois(o.m), jours = listeJours(o.m), iD = {}, iL = {}, vis = {}, V0 = function () { return { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; };
-    o.pubs.forEach(function (r) { var k = r[0] + zone(r[2]), n = nomVisuel(r[3]); iD[k] = (iD[k] || 0) + r[4]; (vis[n] = vis[n] || V0()).dep += r[4]; });
-    o.leads.forEach(function (r) { var z = r[1] === 'autre' ? 'Autre' : zone(r[2]), k = r[0] + z; iL[k] = (iL[k] || 0) + r[5]; if (r[1] === 'villas' && r[3]) { var n = nomVisuel(r[3]), x = vis[n] = vis[n] || V0(); x.l += r[5]; if (r[4] && x.r[zone(r[2])] != null) x.r[zone(r[2])] += r[5]; } });
-    var V = Object.keys(vis).map(function (n) { var x = vis[n]; x.n = n; x.t = x.r.Maroc + x.r.Europe; return x; }).filter(function (x) { return x.dep >= 1 || x.l; }).sort(function (a, b) { return b.t - a.t || b.l - a.l; }), mv = Math.max.apply(null, V.map(function (x) { return x.t; }).concat([1]));
+    var t = o.z.T, dm = deMois(o.m), nm = nomMois(o.m), jours = listeJours(o.m), iD = {}, iL = {}, vis = {}, cles = {}, V0 = function () { return { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; };
+    o.pubs.forEach(function (r) { var k = r[0] + zone(r[2]), n = nomVisuel(r[3]); cles[n] = cleVisuel(r[3]); iD[k] = (iD[k] || 0) + r[4]; (vis[n] = vis[n] || V0()).dep += r[4]; });
+    o.leads.forEach(function (r) { var z = r[1] === 'autre' ? 'Autre' : zone(r[2]), k = r[0] + z; iL[k] = (iL[k] || 0) + r[5]; if (r[1] === 'villas' && r[3]) { var n = nomVisuel(r[3]), x = vis[n] = vis[n] || V0(); cles[n] = cleVisuel(r[3]); x.l += r[5]; if (r[4] && x.r[zone(r[2])] != null) x.r[zone(r[2])] += r[5]; } });
+    var V = Object.keys(vis).map(function (n) { var x = vis[n]; x.n = n; x.cle = cles[n]; x.t = x.r.Maroc + x.r.Europe; return x; }).filter(function (x) { return x.dep >= 1 || x.l; }).sort(function (a, b) { return b.t - a.t || b.l - a.l; }), mv = Math.max.apply(null, V.map(function (x) { return x.t; }).concat([1]));
     var ser = function (i) { return function (j, z) { return Math.round(i[j + z] || 0); }; }, act = (D.pubs.actives || []).filter(function (x) { return x.k === 'villas'; });
     var deb = o.pubs.filter(function (r) { return r[4] > 0; }).map(function (r) { return r[0]; }).sort()[0];
     var mz = [MA, EU].map(function (z) { return o.z[z]; }), l2 = function (nom, f) { return '<tr><td>' + nom + '</td>' + mz.map(function (x) { return '<td>' + f(x) + '</td>'; }).join('') + '</tr>'; };
@@ -359,7 +399,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       l2('Dépense', function (x) { return eur(x.dep); }) + l2('Leads', function (x) { return n0(x.leads); }) + l2('Leads qui réservent un R1', function (x) { return pct(x.leadsR1, x.leads); }) + l2('R1 réservés', function (x) { return n0(x.r1); }) + l2('R1 honorés<small>sur les R1 déjà passés</small>', function (x) { return pct(x.hon, x.passes) + '<small>' + x.hon + ' sur ' + x.passes + '</small>'; }) +
       l2('Passés en R2<small>parmi ces R1</small>', function (x) { return n0(x.r2); }) + l2('Visites prises<small>parmi ces R1</small>', function (x) { return n0(x.r3); }) + l2('Contrats signés<small>parmi ces R1</small>', function (x) { return n0(x.sig); }) + '</tbody></table></div></section>' +
       '<section><h2>Les visuels qui amènent des R1<i>.</i></h2><p class="d-sub">Classés par nombre de R1 réservés par les leads ' + dm + '.</p><div class="d-card">' + legende(LZ) +
-      (V.length ? V.map(function (x) { return '<div class="d-row"><span>' + esc(x.n) + '</span>' + seg([[x.r.Maroc, C.Maroc, MA], [x.r.Europe, C.Europe, EU]], mv) + '<b>' + x.t + ' R1</b><small>' + pl(x.l, 'lead') + ' · ' + eur(x.dep) + ' dépensés · ' + (x.l ? eur(x.dep / x.l, 2) + ' par lead' : 'aucun lead') + '</small></div>'; }).join('') : '<p class="d-vide">Aucune pub ce mois-ci.</p>') + '</div></section>';
+      (V.length ? V.map(function (x) { var im = (D.vignettes || {})[x.cle]; return '<div class="d-vis">' + (im ? '<img class="im" src="' + esc(im) + '" alt="Image du ' + esc(x.n) + '" width="62" height="110">' : '<span class="im"></span>') + '<span class="nm">' + esc(x.n) + '</span><b>' + x.t + ' R1</b><div class="br">' + seg([[x.r.Maroc, C.Maroc, 'Pubs Maroc'], [x.r.Europe, C.Europe, 'Pubs Europe']], mv, x.n + ', R1') + '</div><small>' + pl(x.l, 'lead') + ' · ' + eur(x.dep) + ' dépensés · ' + (x.l ? eur(x.dep / x.l, 2) + ' par lead' : 'aucun lead') + '</small></div>'; }).join('') : '<p class="d-vide">Aucune pub ce mois-ci.</p>') + '</div></section>';
     return h + rdv(o) + organique(o) + reseaux();
   }
   function organique(o) {
@@ -372,11 +412,13 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     return '<section><h2>L’organique<i>.</i></h2><p class="d-sub">Ce qui arrive sur la page villas sans publicité en ' + nomMois(o.m) + ' : ' + pl(tv, 'visiteur') + ' et ' + pl(tl, 'lead') + '.</p><div class="d-card">' + (k.length ? '<div class="d-src"><span>D’où ils viennent</span><span></span><span>Visiteurs</span><span>Leads</span></div>' + k.map(function (x) { return '<div class="d-src"><span>' + esc(x) + (aide[x] ? '<small style="display:block;color:var(--color-fg-muted);font-size:12px">' + aide[x] + '</small>' : '') + '</span><span><i class="d-bar" style="width:' + Math.max(s[x] / mx * 100, 1) + '%"></i></span><b>' + n0(s[x]) + '</b><b>' + (L[x] || 0) + '</b></div>'; }).join('') : '<p class="d-vide">Aucun visiteur hors pub ce mois-ci.</p>') + '</div></section>';
   }
   function reseaux() {
-    var ab = (D.auto && D.auto.datasets && D.auto.datasets.abonnes) || [], v = D.pubs.abonnes || {}, une = function (nom, logo, coul, re, act) {
+    var ab = (D.auto && D.auto.datasets && D.auto.datasets.abonnes) || [], v = D.pubs.abonnes || {}, sv = D.suivi || {}, tri = function (o) { return Object.keys(o || {}).sort().map(function (j) { return [j, o[j]]; }); }, une = function (nom, logo, coul, re, act, graphe) {
       var b = ab.filter(function (r) { return re.test(r.reseau); })[0]; if (!b) return ''; var a = act || b.aujourdhui, g = a - b.au_01_12;
-      return '<div class="d-net" style="border-top-color:' + coul + '"><p class="n">' + logo + nom + '</p><p class="p">' + (g >= 0 ? '+' : '') + n0(g) + '</p><p class="t">abonnés depuis le 1er décembre</p><p class="j"><span>' + n0(b.au_01_12) + ' → <strong style="color:var(--color-fg)">' + n0(a) + '</strong></span><b>' + (g >= 0 ? '+' : '') + pct1(g, b.au_01_12) + '</b></p></div>'; };
-    var x = une('Instagram', IG, '#D62976', /insta/i, v.instagram) + une('Facebook', FB, '#1877F2', /facebook/i, v.facebook);
-    return x ? '<section class="d-res"><h2>Tes pubs font aussi grossir tes réseaux<i>.</i></h2><p class="d-sub">Chaque pub montre Ethic Invest à de nouvelles personnes, et une partie s’abonne.</p><div class="d-g2">' + x + '</div><p class="d-note">Point de départ au 1er décembre estimé à partir des gains par jour affichés par Meta. Pubs et publications confondues.</p></section>' : '';
+      return '<div class="d-net" style="border-top-color:' + coul + '"><p class="n">' + logo + nom + '</p><p class="p">' + (g >= 0 ? '+' : '') + n0(g) + '</p><p class="t">abonnés depuis le 1er décembre</p><p class="j"><span>' + n0(b.au_01_12) + ' → <strong style="color:var(--color-fg)">' + n0(a) + '</strong></span><b>' + (g >= 0 ? '+' : '') + pct1(g, b.au_01_12) + '</b></p>' + graphe + '</div>'; };
+    var ig = tri(sv.ig), fb = tri((sv.tot || {}).facebook);
+    var gi = ig.length > 1 ? '<div class="g"><p class="gt">Nouveaux abonnés par jour</p></div>' + courbe('c-ig', ig, '#D62976', 'nouveaux abonnés', true, false) : '', gf = fb.length > 1 ? '<div class="g"><p class="gt">Nombre total d’abonnés</p></div>' + courbe('c-fb', fb, '#1877F2', 'abonnés', false, fb.length < 8) : '';
+    var x = une('Instagram', IG, '#D62976', /insta/i, v.instagram, gi) + une('Facebook', FB, '#1877F2', /facebook/i, v.facebook, gf);
+    return x ? '<section class="d-res"><h2>Tes pubs font aussi grossir tes réseaux<i>.</i></h2><p class="d-sub">Chaque pub montre Ethic Invest à de nouvelles personnes, et une partie s’abonne.</p><div class="d-g2">' + x + '</div><p class="d-note">Point de départ au 1er décembre estimé à partir des gains par jour affichés par Meta. Pubs et publications confondues.' + (gi ? ' La courbe Instagram montre les arrivées, sans déduire les désabonnements ; Meta la publie avec 2 jours de retard.' : '') + (gf ? ' Facebook : un point par jour depuis le 22/12.' : '') + '</p></section>' : '';
   }
   function pct1(a, b) { return b ? (a / b * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '\u00a0%' : '–'; }
 
@@ -386,18 +428,22 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       var r = o.r1.filter(function (x) { return x[2] === q; }), h = r.filter(function (x) { return x[3] === 'honore'; }), h2 = h.filter(function (x) { return x[7] && x[7] !== 'annule'; }), no = r.filter(function (x) { return x[3] === 'non_honore'; }).length;
       var or = { Maroc: 0, Europe: 0, Autre: 0 }; r.forEach(function (x) { or[x[4] === 'autre' ? 'Autre' : zone(x[5])]++; });
       return '<div class="d-card"><h3 style="font-size:18px;margin-bottom:2px">' + q + '</h3><p class="d-v">' + r.length + ' R1</p>' +
-        '<p class="d-lab"><span>D’où ils viennent</span><span>Maroc ' + pct(or.Maroc, r.length) + ' · Europe ' + pct(or.Europe, r.length) + '</span></p>' + (r.length ? seg([[or.Maroc, C.Maroc, 'Pubs Maroc'], [or.Europe, C.Europe, 'Pubs Europe'], [or.Autre, C.Autre, 'Hors pub', 's']]) : '') +
-        '<p class="d-lab"><span>Où ils en sont</span><span>' + pct(no, h.length + no) + ' non honorés</span></p>' + (r.length ? seg(statuts(r)) : '') +
+        '<p class="d-lab"><span>D’où ils viennent</span><span>Maroc ' + pct(or.Maroc, r.length) + ' · Europe ' + pct(or.Europe, r.length) + '</span></p>' + (r.length ? seg([[or.Maroc, C.Maroc, 'Pubs Maroc'], [or.Europe, C.Europe, 'Pubs Europe'], [or.Autre, C.Autre, 'Hors pub', 's']], 0, q + ', origine des R1') : '') +
+        '<p class="d-lab"><span>Où ils en sont</span><span>' + pct(no, h.length + no) + ' non honorés</span></p>' + (r.length ? seg(statuts(r), 0, q + ', suivi des R1') : '') +
         '<p class="d-taux"><b>' + pct(h2.length, h.length) + '</b><span>de ses R1 honorés passent en R2<br>(' + h2.length + ' sur ' + h.length + ')</span></p></div>';
     }).join('');
     var M = moisListe().slice(-4), a = M.map(calc), tx = QUI.map(function (q) { return '<tr><td>' + q + '</td>' + a.map(function (x) { var h = x.r1.filter(function (r) { return r[2] === q && r[3] === 'honore'; }), y = h.filter(function (r) { return r[7] && r[7] !== 'annule'; }).length; return '<td>' + pct(y, h.length) + '<small>' + y + ' sur ' + h.length + '</small></td>'; }).join('') + '</tr>'; }).join('');
+    // Délai : du jour où le R1 a eu lieu au jour du R2 (fait ou prévu), R1 honorés et R2 non annulés seulement.
+    var dl = QUI.map(function (q) { return '<tr><td>' + q + '</td>' + a.map(function (x) {
+      var j = x.r1.filter(function (r) { return r[2] === q && r[3] === 'honore' && r[7] && r[7] !== 'annule' && r[13] && r[14] && r[14] >= r[13]; }).map(function (r) { return ecart(r[13], r[14]) - 1; }), m = j.length ? somme(j, function (n) { return n; }) / j.length : null;
+      return '<td>' + (m == null ? '–' : m.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '\u00a0' + (m >= 2 ? 'jours' : 'jour')) + '<small>' + (j.length ? 'sur ' + j.length + ' R2' : 'aucun R2') + '</small></td>'; }).join('') + '</tr>'; }).join('');
     var et = D.crm.etapes.filter(function (e) { return e.p === etat.pipe; }), P = D.crm.pipeline.filter(function (r) { return r[0] === etat.pipe; });
     var nb = function (e, q) { return somme(P.filter(function (r) { return r[1] === e && (q === '*' ? QUI.indexOf(r[2]) < 0 : r[2] === q); }), function (r) { return r[5]; }); };
     var mp = Math.max.apply(null, et.map(function (e) { return somme(P.filter(function (r) { return r[1] === e.e; }), function (r) { return r[5]; }); }).concat([1])), CP = ['#162A7A', '#7C93E8', '#CBD5E1'];
     return '<section><h2>Les R1, conseiller par conseiller<i>.</i></h2><p class="d-sub">R1 villas réservés en ' + nomMois(o.m) + '.</p>' + legende(LZA) + legende(Object.keys(S).map(function (k) { return [S[k][0], S[k][1]]; })) + '<div class="d-g2">' + cartes + '</div></section>' +
-      '<section><h2>Le passage de R1 à R2<i>.</i></h2><p class="d-sub">Part des R1 honorés suivis d’un R2, selon le mois de réservation du R1.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th>' + M.map(function (m) { var n = nomMois(m).split(' ')[0]; return '<th>' + n.charAt(0).toUpperCase() + n.slice(1) + '</th>'; }).join('') + '</tr></thead><tbody>' + tx + '</tbody></table></div></section>' +
-      '<section><h2>Où en est chaque dossier<i>.</i></h2><p class="d-sub">Situation du pipeline en ce moment, tous mois confondus.</p><div class="d-card"><div class="d-per" style="padding:0 0 14px" id="d-pipe">' + ['Villas', 'Ventes'].map(function (x) { return '<button type="button" data-pipe="' + x + '" aria-pressed="' + (x === etat.pipe) + '">' + (x === 'Villas' ? 'Villas Ouled Hassoun' : 'Autres projets') + '</button>'; }).join('') + '</div>' +
-      legende([['Rachid', CP[0]], ['Wassyl', CP[1]], ['Sans conseiller', CP[2]]]) + et.map(function (e) { var x = [nb(e.e, 'Rachid'), nb(e.e, 'Wassyl'), nb(e.e, '*')], t = x[0] + x[1] + x[2]; return '<div class="d-row"><span>' + esc(e.e) + '</span>' + (t ? seg([[x[0], CP[0], 'Rachid'], [x[1], CP[1], 'Wassyl'], [x[2], CP[2], 'Sans conseiller']], mp) : '<span></span>') + '<b>' + t + '</b></div>'; }).join('') + '</div></section>';
+      '<section><h2>Le passage de R1 à R2<i>.</i></h2><p class="d-sub">Combien de R1 honorés mènent à un R2, et en combien de temps, selon le mois de réservation du R1.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th>' + M.map(function (m) { var n = nomMois(m).split(' ')[0]; return '<th>' + n.charAt(0).toUpperCase() + n.slice(1) + '</th>'; }).join('') + '</tr></thead><tbody><tr class="d-tt"><td colspan="' + (M.length + 1) + '">Part des R1 honorés suivis d’un R2</td></tr>' + tx + '<tr class="d-tt"><td colspan="' + (M.length + 1) + '">Délai moyen entre le R1 et le R2</td></tr>' + dl + '</tbody></table><p class="d-note">Délai compté du jour du R1 au jour du R2, fait ou prévu. Un R2 déplacé compte à sa dernière date.</p></div></section>' +
+      '<section><h2>Où en est chaque dossier<i>.</i></h2><p class="d-sub">Situation du pipeline en ce moment, tous mois confondus. Survole ou touche une ligne pour le détail par conseiller.</p><div class="d-card"><div class="d-per" style="padding:0 0 14px" id="d-pipe">' + ['Villas', 'Ventes'].map(function (x) { return '<button type="button" data-pipe="' + x + '" aria-pressed="' + (x === etat.pipe) + '">' + (x === 'Villas' ? 'Villas Ouled Hassoun' : 'Autres projets') + '</button>'; }).join('') + '</div>' +
+      legende([['Rachid', CP[0]], ['Wassyl', CP[1]], ['Sans conseiller', CP[2]]]) + et.map(function (e) { var x = [nb(e.e, 'Rachid'), nb(e.e, 'Wassyl'), nb(e.e, '*')], t = x[0] + x[1] + x[2]; var pt = [[x[0], CP[0], 'Rachid'], [x[1], CP[1], 'Wassyl']].concat(x[2] ? [[x[2], CP[2], 'Sans conseiller']] : []); return '<div class="d-row"' + bulle(e.e, pt) + '><span>' + esc(e.e) + '</span>' + (t ? seg(pt, mp) : '<span></span>') + '<b>' + t + '</b></div>'; }).join('') + '</div></section>';
   }
 
   // Bloc MorningWay.
@@ -413,9 +459,9 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     var js = listeJours(etat.mois), nm = nomMois(etat.mois), ouvert = !!document.querySelector('#d-mw details[open]');
     $('#d-per').innerHTML = M.map(function (m) { var n = nomMois(m); return '<button type="button" data-mois="' + m + '" aria-pressed="' + (m === etat.mois) + '">' + n.charAt(0).toUpperCase() + n.slice(1) + '</button>'; }).join('');
     $('#d-quand').textContent = 'Du 1er au ' + js[js.length - 1].slice(8) * 1 + ' ' + nm.split(' ')[0] + (etat.mois === auj().slice(0, 7) ? ', aujourd’hui compris' : '');
-    charts = []; eco(); $('#d-direct').innerHTML = direct(); $('#d-page').innerHTML = page(calc(etat.mois));
+    charts = []; courbes = []; eco(); $('#d-direct').innerHTML = direct(); $('#d-page').innerHTML = page(calc(etat.mois));
     var b = $('#d-mw'); if (b) { b.innerHTML = mw(); if (ouvert) b.querySelector('details').open = true; }
-    charts.forEach(tracer);
+    charts.forEach(tracer); courbes.forEach(tracerCourbe);
   }
   $('.d').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
@@ -423,7 +469,19 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     else if (b.dataset.pipe) { etat.pipe = b.dataset.pipe; rendre(); }
     else if (b.id === 'd-comme') { comme = !comme; b.textContent = comme ? 'Revenir à la vue MorningWay' : 'Voir comme Rachid'; $('#d-mw').hidden = comme; }
   });
-  var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(function () { charts.forEach(tracer); }, 150); });
+  var bl = document.createElement('div'); bl.className = 'd-bulle'; bl.hidden = true; $('.d').appendChild(bl);
+  function montrer(el, x, y) {
+    var d = JSON.parse(el.dataset.tip), t = somme(d[1], function (p) { return p[1]; });
+    bl.innerHTML = '<b>' + esc(d[0]) + ' : ' + n0(t) + '</b>' + d[1].map(function (p) { return '<p><i style="background:' + p[2] + '"></i>' + esc(p[0]) + '<strong>' + n0(p[1]) + '</strong><em>' + pct(p[1], t) + '</em></p>'; }).join('');
+    bl.hidden = false; var w = bl.offsetWidth, h = bl.offsetHeight;
+    bl.style.left = Math.min(Math.max(x - w / 2, 8), window.innerWidth - w - 8) + 'px'; bl.style.top = (y - h - 16 < 8 ? y + 20 : y - h - 16) + 'px';
+  }
+  function survol(ev) { var el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) montrer(el, ev.clientX, ev.clientY); else bl.hidden = true; }
+  $('.d').addEventListener('pointermove', function (ev) { if (ev.pointerType !== 'touch') survol(ev); });
+  $('.d').addEventListener('pointerleave', function (ev) { if (ev.pointerType !== 'touch') bl.hidden = true; });
+  $('.d').addEventListener('click', survol);
+  window.addEventListener('scroll', function () { bl.hidden = true; }, { passive: true });
+  var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(function () { charts.forEach(tracer); courbes.forEach(tracerCourbe); }, 150); });
   setInterval(function () { if (D) eco(); }, 20000);
   window.eiRendre = function (d) { D = d; rendre(); };
 })();
@@ -444,7 +502,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   var token = null, D = null, enCours = false;
   function appliquer(j) {
     if (!j || !j.crm || !j.pubs) return;
-    D.crm = j.crm; D.pubs = j.pubs; if (j.auto) D.auto = j.auto;
+    D.crm = j.crm; D.pubs = j.pubs; if (j.auto) D.auto = j.auto; if (j.suivi) D.suivi = j.suivi; if (j.vignettes) D.vignettes = j.vignettes;
     window.eiRendre(D);
   }
   // rapide : derniers chiffres gardés par la feuille (2 à 3 s). Sinon, relecture des outils (jusqu'à 10 s).
