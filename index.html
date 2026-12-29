@@ -238,6 +238,18 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 }
 .d-mob, .d-bas { display: none; }
 .d-ch { touch-action: pan-y; }
+/* période au choix */
+.d-mois .d-per { min-width: 0; }
+.d-pbt, .d-pop button { font: inherit; font-size: 14.5px; font-weight: 600; min-height: 44px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--color-border-line); background: #fff; color: var(--color-fg); cursor: pointer; white-space: nowrap; }
+.d-pbt { flex: none; } .d-pbt[aria-pressed=true], .d-pop button[aria-pressed=true] { background: #162A7A; border-color: #162A7A; color: #fff; }
+.d-pbt:focus-visible, .d-pop button:focus-visible, .d-pop input:focus-visible { outline: 2px solid #2446C6; outline-offset: 2px; }
+.d-pop { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--color-border-line); box-shadow: 0 12px 24px rgba(15,23,42,.12); padding: 14px 20px 16px; display: grid; gap: 12px; }
+.d-pop[hidden] { display: none; }
+.d-pop .rac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .d-pop .rac button { padding: 6px 4px; }
+.d-pop .dat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .d-pop label { font-size: 13px; font-weight: 600; color: var(--color-fg-muted); min-width: 0; }
+.d-pop input { display: block; width: 100%; min-width: 0; margin-top: 4px; font: inherit; font-size: 16px; min-height: 44px; padding: 6px 8px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; color: var(--color-fg); -webkit-appearance: none; appearance: none; }
+.d-pop button.ok { background: #2446C6; border-color: #2446C6; color: #fff; border-radius: 10px; }
+@media (min-width: 601px) { .d-pop { left: 20px; right: auto; width: 400px; border: 1px solid var(--color-border-line); border-radius: 14px; margin-top: 6px; } }
 /* ===== Téléphone : affichage de référence ===== */
 @media (max-width: 600px) {
   .d { --color-fg-muted: #51607A; -webkit-tap-highlight-color: transparent; }
@@ -251,7 +263,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   .d-eco b { font-size: 13px; letter-spacing: -.02em; white-space: nowrap; } .d-eco span.h { font-size: 13px; }
   .d-def { font-size: 14px; gap: 2px; margin-bottom: 10px; }
   .d-live { padding: 12px 14px; gap: 4px 16px; } .d-live .d-v { font-size: 36px; margin-top: 0 !important; line-height: 1.1; } .d-live + * { margin-top: 0; } #d-direct section { margin-bottom: 14px; }
-  .d-mois { padding: 7px 20px; margin-bottom: 18px; } .d-mois .d-per { width: 100%; } .d-mois .d-per button { flex: 1 0 auto; }
+  .d-mois { padding: 7px 20px; margin-bottom: 18px; } .d-mois { flex-wrap: nowrap; gap: 6px; } .d-mois .d-per { flex: 1 1 0; } .d-mois .d-per button { flex: 1 0 auto; padding: 6px 10px; } .d-pbt { padding: 6px 10px; letter-spacing: -.02em; }
   .d .d-per button { min-height: 44px; font-size: 15px; } #d-pipe button { flex: 1 1 0; padding: 6px 8px; font-size: 14px; }
   .d-card { padding: 14px; } .d-g4 { gap: 9px; } .d-g4 .d-card { padding: 12px 13px; } .d-g2 { gap: 10px; }
   .d-k, .d-s, .d-note, .d-t th, .d-t th small, .d-t td small, .d-vis small, .d-row small, .d-net .gt, .d-net .j { font-size: 13px; } .d-k { line-height: 1.3; } .d-s { line-height: 1.35; margin-top: 2px !important; }
@@ -292,12 +304,14 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     <ul class="d-eco" id="d-eco" aria-label="Outils connectés"></ul>
   </header>
   <div id="d-direct"></div>
-  <nav class="d-mois" aria-label="Choix du mois"><div class="d-per" id="d-per"></div><p id="d-quand" class="d-pc"></p></nav>
+  <nav class="d-mois" aria-label="Choix du mois ou de la période"><div class="d-per" id="d-per"></div><button type="button" class="d-pbt" id="d-pbt" aria-expanded="false" aria-controls="d-pop">Période</button><p id="d-quand" class="d-pc"></p>
+    <div class="d-pop" id="d-pop" hidden><div class="rac"><button type="button" data-nj="7">7 jours</button><button type="button" data-nj="14">14 jours</button><button type="button" data-nj="30">30 jours</button></div>
+      <div class="dat"><label>Du<input type="date" id="d-du" min="2026-11-01"></label><label>Au<input type="date" id="d-au" min="2026-11-01"></label></div><button type="button" class="ok" id="d-ok">Afficher</button></div></nav>
   <main id="d-page"></main>
   <div id="d-mw" class="d-ag-z ag" data-vue="agence"></div>
   <nav class="d-bas" aria-label="Aller à">
     <button type="button" data-aller="haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Aujourd’hui</button>
-    <button type="button" data-aller="s-mois"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Le mois</button>
+    <button type="button" data-aller="s-mois"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span id="d-bm">Le mois</span></button>
     <button type="button" data-aller="s-r1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg>R1</button>
     <button type="button" data-aller="s-dossiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 3h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>Dossiers</button>
     <button type="button" data-aller="s-reseaux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Réseaux</button>
@@ -331,13 +345,21 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   function moisListe() { var l = [], a = 2026, m = 11, f = auj().slice(0, 7); for (var k = 0; k < 120; k++) { var c = a + '-' + ('0' + m).slice(-2); l.push(c); if (c >= f) break; if (++m > 12) { m = 1; a++; } } return l; }
   function nomMois(c) { return NOMS[+c.slice(5) - 1] + ' ' + c.slice(0, 4); }
   function deMois(c) { var n = nomMois(c); return (/^[aeiouéh]/.test(n) ? 'd’' : 'de ') + n; }
-  var etat = { mois: auj().slice(0, 7), pipe: 'Villas', gra: 'lead' }, D = null, comme = false;
+  // Une période : premier et dernier jour, et comment l'écrire. x = mois « 2026-12 », ou { n: 7 } (derniers jours, aujourd'hui compris), ou { a, b }.
+  var DEBUT = '2026-11-01';
+  function perDe(x) {
+    if (typeof x === 'string') { var js = listeJours(x); return { mois: x, a: x + '-01', b: js[js.length - 1], de: deMois(x), en: 'en ' + nomMois(x) }; }
+    var b = x.n ? auj() : x.b, a = x.n ? plus(b, 1 - x.n) : x.a; if (a < DEBUT) a = DEBUT;
+    var t = a === b ? jm(a) : jm(a) + ' au ' + jm(b); return { a: a, b: b, de: 'du ' + t, en: (a === b ? 'le ' : 'du ') + t };
+  }
+  function joursDe(p) { var l = [], j = p.a; while (j <= p.b) { l.push(j); j = plus(j, 1); } return l; }
+  var etat = { per: null, mois: auj().slice(0, 7), pipe: 'Villas', gra: 'lead' }, D = null, comme = false;
 
-  // Tous les chiffres d'un mois, pour les villas seulement.
-  function calc(m) {
-    var dans = function (r) { return r[0].slice(0, 7) === m; };
+  // Tous les chiffres d'un mois ou d'une période, pour les villas seulement.
+  function calc(x) {
+    var p = perDe(x), dans = function (r) { return r[0] >= p.a && r[0] <= p.b; };
     var leads = D.crm.leads.filter(dans), r1 = D.crm.r1.filter(function (r) { return dans(r) && r[12]; }), pubs = D.pubs.pubs.filter(function (r) { return dans(r) && r[1] === 'villas'; });
-    var v = function (r) { return dans(r) && r[6]; }, o = { m: m, leads: leads, r1: r1, pubs: pubs, r2: D.crm.r2.filter(v), r3: D.crm.r3.filter(v), z: {} };
+    var v = function (r) { return dans(r) && r[6]; }, o = { p: p, leads: leads, r1: r1, pubs: pubs, r2: D.crm.r2.filter(v), r3: D.crm.r3.filter(v), z: {} };
     [MA, EU, 'Autre', 'T'].forEach(function (z) {
       var f = function (k, y) { return z === 'T' || (k === 'autre' ? 'Autre' : zone(y)) === z; };
       var pv = pubs.filter(function (r) { return z === 'T' || zone(r[2]) === z; }), l = leads.filter(function (r) { return f(r[1], r[2]); }), lp = l.filter(function (r) { return r[1] === 'villas'; }), r = r1.filter(function (x) { return f(x[4], x[5]); });
@@ -445,32 +467,32 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   function cleVisuel(v) { return (/REEL\d+_HOOK\d+/i.exec(v || '') || [String(v || '').replace(/ - Copie.*/, '')])[0].toUpperCase(); }
   function nomVisuel(v) { var m = /REEL(\d+)_HOOK(\d+)/i.exec(v || ''); return m ? 'Reel ' + m[1] + ', accroche ' + m[2] : String(v || '').replace(/ - Copie.*/, '').replace(/^EI_(MARRAKECH_)?/, '').replace(/_/g, ' ').toLowerCase(); }
   function page(o) {
-    var t = o.z.T, dm = deMois(o.m), nm = nomMois(o.m), jours = listeJours(o.m), iD = {}, iL = {}, vis = {}, cles = {}, V0 = function () { return { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; };
+    var t = o.z.T, dm = o.p.de, jours = joursDe(o.p), iD = {}, iL = {}, vis = {}, cles = {}, V0 = function () { return { dep: 0, l: 0, r: { Maroc: 0, Europe: 0 } }; };
     o.pubs.forEach(function (r) { var k = r[0] + zone(r[2]), n = nomVisuel(r[3]); cles[n] = cleVisuel(r[3]); iD[k] = (iD[k] || 0) + r[4]; (vis[n] = vis[n] || V0()).dep += r[4]; });
     o.leads.forEach(function (r) { var z = r[1] === 'autre' ? 'Autre' : zone(r[2]), k = r[0] + z; iL[k] = (iL[k] || 0) + r[5]; if (r[1] === 'villas' && r[3]) { var n = nomVisuel(r[3]), x = vis[n] = vis[n] || V0(); cles[n] = cleVisuel(r[3]); x.l += r[5]; if (r[4] && x.r[zone(r[2])] != null) x.r[zone(r[2])] += r[5]; } });
     var V = Object.keys(vis).map(function (n) { var x = vis[n]; x.n = n; x.cle = cles[n]; x.t = x.r.Maroc + x.r.Europe; return x; }).filter(function (x) { return x.dep >= 1 || x.l; }).sort(function (a, b) { return b.t - a.t || b.l - a.l; }), mv = Math.max.apply(null, V.map(function (x) { return x.t; }).concat([1]));
     var ser = function (i) { return function (j, z) { return Math.round(i[j + z] || 0); }; }, act = (D.pubs.actives || []).filter(function (x) { return x.k === 'villas'; });
     var deb = o.pubs.filter(function (r) { return r[4] > 0; }).map(function (r) { return r[0]; }).sort()[0];
     var mz = [MA, EU].map(function (z) { return o.z[z]; }), l2 = function (nom, f) { return '<tr><td>' + nom + '</td>' + mz.map(function (x) { return '<td>' + f(x) + '</td>'; }).join('') + '</tr>'; };
-    var h = '<section id="s-mois"><h2>L’essentiel ' + dm + '<i>.</i></h2><p class="d-sub">' + (act.length && o.m === auj().slice(0, 7) ? 'En ligne en ce moment : ' + act.map(function (x) { return 'pubs ' + x.z + (x.budget ? ' (' + eur(x.budget) + ' par jour)' : ''); }).join(' et ') + '.' : deb && deb.slice(8) !== '01' ? 'Les pubs villas ont démarré le ' + jm(deb) + '.' : 'Pubs et rendez-vous des villas.') + '</p>' +
+    var h = '<section id="s-mois"><h2>L’essentiel ' + dm + '<i>.</i></h2><p class="d-sub">' + (act.length && o.p.b === auj() ? 'En ligne en ce moment : ' + act.map(function (x) { return 'pubs ' + x.z + (x.budget ? ' (' + eur(x.budget) + ' par jour)' : ''); }).join(' et ') + '.' : o.p.mois && deb && deb.slice(8) !== '01' ? 'Les pubs villas ont démarré le ' + jm(deb) + '.' : 'Pubs et rendez-vous des villas.') + '</p>' +
       '<p class="d-gt">Tes pubs</p><div class="d-g4">' + kpi('Dépense pub', eur(t.dep), t.jours ? eur(t.dep / t.jours) + ' par jour<span class="d-pc"> de diffusion</span>' : '') + kpi('Clics sur le lien', n0(t.clics), pct1(t.clics, t.aff) + ' des affichages') + kpi('Leads', n0(t.leads), '<span class="d-pc">dont </span>' + n0(t.leadsPub) + ' venus des pubs') + kpi('Coût par lead', eur(t.cpl, 2), 'Maroc ' + eur(o.z.Maroc.cpl, 2) + '<br>Europe ' + eur(o.z.Europe.cpl, 2)) + '</div>' +
-      '<p class="d-gt">Tes rendez-vous</p><div class="d-g4">' + kpi('R1 réservés', n0(t.r1), (function () { var an = o.r1.filter(function (x) { return x[3] === 'annule'; }).length, av = t.r1 - t.passes - an; return av ? n0(av) + ' encore à venir' : an ? 'dont ' + pl(an, 'annulé') : ''; })()) + kpi('R1 honorés', pct(t.hon, t.passes), t.hon + ' sur ' + t.passes + ' déjà passés') + kpi('R2 pris', n0(o.r2.length), '<span class="d-pc">dans le mois, </span>' + fait(o.r2) + ' déjà faits') + kpi('Visites prises', n0(o.r3.length), '<span class="d-pc">dans le mois, </span>' + fait(o.r3) + ' déjà faites') + '</div>' +
+      '<p class="d-gt">Tes rendez-vous</p><div class="d-g4">' + kpi('R1 réservés', n0(t.r1), (function () { var an = o.r1.filter(function (x) { return x[3] === 'annule'; }).length, av = t.r1 - t.passes - an; return av ? n0(av) + ' encore à venir' : an ? 'dont ' + pl(an, 'annulé') : ''; })()) + kpi('R1 honorés', pct(t.hon, t.passes), t.hon + ' sur ' + t.passes + ' déjà passés') + kpi('R2 pris', n0(o.r2.length), '<span class="d-pc">' + (o.p.mois ? 'dans le mois' : 'sur la période') + ', </span>' + fait(o.r2) + ' déjà faits') + kpi('Visites prises', n0(o.r3.length), '<span class="d-pc">' + (o.p.mois ? 'dans le mois' : 'sur la période') + ', </span>' + fait(o.r3) + ' déjà faites') + '</div>' +
       '<div class="d-g2 d-gra" style="margin-top:14px" data-g="' + etat.gra + '"><div class="d-mob d-choix"><button type="button" data-gra="dep" aria-pressed="' + (etat.gra === 'dep') + '">Dépense par jour</button><button type="button" data-gra="lead" aria-pressed="' + (etat.gra === 'lead') + '">Leads par jour</button></div>' + colonnes('c-dep', 'Dépense par jour, en euros', jours, ser(iD), '€', [MA, EU]) + colonnes('c-lead', 'Leads par jour', jours, ser(iL), '', [MA, EU, 'Autre']) + '</div></section>' +
-      '<section><h2>Maroc et Europe, jusqu’à la vente<i>.</i></h2><p class="d-sub">Ce que deviennent les personnes amenées par chaque campagne en ' + nm + '.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th><th><span class="d-sw" style="background:var(--ma)"></span><span class="d-pc">Pubs </span>Maroc</th><th><span class="d-sw" style="background:var(--eu)"></span><span class="d-pc">Pubs </span>Europe</th></tr></thead><tbody>' +
+      '<section><h2>Maroc et Europe, jusqu’à la vente<i>.</i></h2><p class="d-sub">Ce que deviennent les personnes amenées par chaque campagne ' + o.p.en + '.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th><th><span class="d-sw" style="background:var(--ma)"></span><span class="d-pc">Pubs </span>Maroc</th><th><span class="d-sw" style="background:var(--eu)"></span><span class="d-pc">Pubs </span>Europe</th></tr></thead><tbody>' +
       l2('Dépense', function (x) { return eur(x.dep); }) + l2('Leads', function (x) { return n0(x.leads); }) + l2('Leads qui réservent un R1', function (x) { return pct(x.leadsR1, x.leads); }) + l2('R1 réservés', function (x) { return n0(x.r1); }) + l2('R1 honorés<small>sur les R1 déjà passés</small>', function (x) { return pct(x.hon, x.passes) + '<small>' + x.hon + ' sur ' + x.passes + '</small>'; }) +
       l2('Passés en R2<small>parmi ces R1</small>', function (x) { return n0(x.r2); }) + l2('Visites prises<small>parmi ces R1</small>', function (x) { return n0(x.r3); }) + l2('Contrats signés<small>parmi ces R1</small>', function (x) { return n0(x.sig); }) + '</tbody></table></div></section>' +
       '<section><h2>Les visuels qui amènent des R1<i>.</i></h2><p class="d-sub">Classés par nombre de R1 réservés par les leads ' + dm + '.</p><div class="d-card">' + legende(LZ, 1) +
-      (V.length ? V.map(function (x) { var im = (D.vignettes || {})[x.cle]; return '<div class="d-vis">' + (im ? '<img class="im" src="' + esc(im) + '" alt="Image du ' + esc(x.n) + '" width="62" height="110">' : '<span class="im"></span>') + '<span class="nm">' + esc(x.n) + '</span><b>' + x.t + ' R1</b><div class="br">' + seg([[x.r.Maroc, C.Maroc, 'Pubs Maroc'], [x.r.Europe, C.Europe, 'Pubs Europe']], mv, x.n + ', R1') + '</div>' + detail([[x.r.Maroc, C.Maroc, 'Maroc'], [x.r.Europe, C.Europe, 'Europe']]) + '<small>' + pl(x.l, 'lead') + ' · ' + eur(x.dep) + '<span class="d-pc"> dépensés</span> · ' + (x.l ? eur(x.dep / x.l, 2) + '<span class="d-pc"> par lead</span><span class="d-mob" style="font:inherit">/lead</span>' : 'aucun lead') + '</small></div>'; }).join('') : '<p class="d-vide">Aucune pub ce mois-ci.</p>') + '</div></section>';
+      (V.length ? V.map(function (x) { var im = (D.vignettes || {})[x.cle]; return '<div class="d-vis">' + (im ? '<img class="im" src="' + esc(im) + '" alt="Image du ' + esc(x.n) + '" width="62" height="110">' : '<span class="im"></span>') + '<span class="nm">' + esc(x.n) + '</span><b>' + x.t + ' R1</b><div class="br">' + seg([[x.r.Maroc, C.Maroc, 'Pubs Maroc'], [x.r.Europe, C.Europe, 'Pubs Europe']], mv, x.n + ', R1') + '</div>' + detail([[x.r.Maroc, C.Maroc, 'Maroc'], [x.r.Europe, C.Europe, 'Europe']]) + '<small>' + pl(x.l, 'lead') + ' · ' + eur(x.dep) + '<span class="d-pc"> dépensés</span> · ' + (x.l ? eur(x.dep / x.l, 2) + '<span class="d-pc"> par lead</span><span class="d-mob" style="font:inherit">/lead</span>' : 'aucun lead') + '</small></div>'; }).join('') : '<p class="d-vide">Aucune pub sur cette période.</p>') + '</div></section>';
     return h + rdv(o) + organique(o) + reseaux();
   }
   function organique(o) {
     var s = {}, L = {}, aide = { 'Page rouverte plus tard': 'page restée ouverte, puis consultée à nouveau', 'Retour depuis le calendrier': 'après l’écran de réservation' };
-    (D.pubs.sources || []).forEach(function (r) { if (r[0].slice(0, 7) === o.m && r[1] !== 'Pubs') s[r[1]] = (s[r[1]] || 0) + r[2]; });
+    (D.pubs.sources || []).forEach(function (r) { if (r[0] >= o.p.a && r[0] <= o.p.b && r[1] !== 'Pubs') s[r[1]] = (s[r[1]] || 0) + r[2]; });
     o.leads.forEach(function (r) { if (r[1] === 'autre') { var n = r[6] || 'Accès direct'; L[n] = (L[n] || 0) + r[5]; if (!s[n]) s[n] = 0; } });
     // Les sources à 2 visiteurs ou moins, sans lead, sont regroupées et nommées.
     var pt = Object.keys(s).filter(function (x) { return s[x] <= 2 && !L[x]; }); if (pt.length > 1) { var nom = 'Autres'; aide[nom] = pt.sort().join(', '); s[nom] = somme(pt, function (x) { return s[x]; }); pt.forEach(function (x) { delete s[x]; }); }
     var k = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; }), mx = Math.max.apply(null, k.map(function (x) { return s[x]; }).concat([1])), tv = somme(k, function (x) { return s[x]; }), tl = somme(Object.keys(L), function (x) { return L[x]; });
-    return '<section><h2>L’organique<i>.</i></h2><p class="d-sub">Ce qui arrive sur la page villas sans publicité en ' + nomMois(o.m) + ' : ' + pl(tv, 'visiteur') + ' et ' + pl(tl, 'lead') + '.</p><div class="d-card">' + (k.length ? '<div class="d-src"><span>D’où ils viennent</span><span></span><span>Visiteurs</span><span>Leads</span></div>' + k.map(function (x) { return '<div class="d-src"><span>' + esc(x) + (aide[x] ? '<small style="display:block;color:var(--color-fg-muted);font-size:12px">' + aide[x] + '</small>' : '') + '</span><span><i class="d-bar" style="width:' + Math.max(s[x] / mx * 100, 1) + '%"></i></span><b>' + n0(s[x]) + '</b><b>' + (L[x] || 0) + '</b></div>'; }).join('') : '<p class="d-vide">Aucun visiteur hors pub ce mois-ci.</p>') + '</div></section>';
+    return '<section><h2>L’organique<i>.</i></h2><p class="d-sub">Ce qui arrive sur la page villas sans publicité ' + o.p.en + ' : ' + pl(tv, 'visiteur') + ' et ' + pl(tl, 'lead') + '.</p><div class="d-card">' + (k.length ? '<div class="d-src"><span>D’où ils viennent</span><span></span><span>Visiteurs</span><span>Leads</span></div>' + k.map(function (x) { return '<div class="d-src"><span>' + esc(x) + (aide[x] ? '<small style="display:block;color:var(--color-fg-muted);font-size:12px">' + aide[x] + '</small>' : '') + '</span><span><i class="d-bar" style="width:' + Math.max(s[x] / mx * 100, 1) + '%"></i></span><b>' + n0(s[x]) + '</b><b>' + (L[x] || 0) + '</b></div>'; }).join('') : '<p class="d-vide">Aucun visiteur hors pub sur cette période.</p>') + '</div></section>';
   }
   function reseaux() {
     var ab = (D.auto && D.auto.datasets && D.auto.datasets.abonnes) || [], v = D.pubs.abonnes || {}, sv = D.suivi || {}, tri = function (o) { return Object.keys(o || {}).sort().map(function (j) { return [j, o[j]]; }); }, une = function (nom, logo, coul, re, act, graphe) {
@@ -501,7 +523,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     var et = D.crm.etapes.filter(function (e) { return e.p === etat.pipe; }), P = D.crm.pipeline.filter(function (r) { return r[0] === etat.pipe; });
     var nb = function (e, q) { return somme(P.filter(function (r) { return r[1] === e && (q === '*' ? QUI.indexOf(r[2]) < 0 : r[2] === q); }), function (r) { return r[5]; }); };
     var mp = Math.max.apply(null, et.map(function (e) { return somme(P.filter(function (r) { return r[1] === e.e; }), function (r) { return r[5]; }); }).concat([1])), CP = ['#162A7A', '#7C93E8', '#CBD5E1'];
-    return '<section id="s-r1"><h2>Les R1, conseiller par conseiller<i>.</i></h2><p class="d-sub">R1 villas réservés en ' + nomMois(o.m) + '.</p>' + legende(LZA, 1) + legende(Object.keys(S).map(function (k) { return [S[k][0], S[k][1]]; }), 1) + '<div class="d-g2">' + cartes + '</div></section>' +
+    return '<section id="s-r1"><h2>Les R1, conseiller par conseiller<i>.</i></h2><p class="d-sub">R1 villas réservés ' + o.p.en + '.</p>' + legende(LZA, 1) + legende(Object.keys(S).map(function (k) { return [S[k][0], S[k][1]]; }), 1) + '<div class="d-g2">' + cartes + '</div></section>' +
       '<section><h2>Le passage de R1 à R2<i>.</i></h2><p class="d-sub">Combien de R1 honorés mènent à un R2, et en combien de temps, selon le mois de réservation du R1.</p><div class="d-card d-x"><table class="d-t"><thead><tr><th></th>' + M.map(function (m) { var n = nomMois(m).split(' ')[0]; return '<th>' + n.charAt(0).toUpperCase() + n.slice(1) + '</th>'; }).join('') + '</tr></thead><tbody><tr class="d-tt"><td colspan="' + (M.length + 1) + '">Part des R1 honorés suivis d’un R2</td></tr>' + tx + '<tr class="d-tt"><td colspan="' + (M.length + 1) + '">Délai moyen entre le R1 et le R2</td></tr>' + dl + '</tbody></table><p class="d-note">Délai compté du jour du R1 au jour du R2, fait ou prévu. Un R2 déplacé compte à sa dernière date.</p></div></section>' +
       '<section id="s-dossiers"><h2>Où en est chaque dossier<i>.</i></h2><p class="d-sub">Situation du pipeline en ce moment, tous mois confondus.<span class="d-pc"> Survole ou touche une ligne pour le détail par conseiller.</span></p><div class="d-card"><div class="d-per" style="padding:0 0 14px" id="d-pipe">' + ['Villas', 'Ventes'].map(function (x) { return '<button type="button" data-pipe="' + x + '" aria-pressed="' + (x === etat.pipe) + '">' + (x === 'Villas' ? 'Villas Ouled Hassoun' : 'Autres projets') + '</button>'; }).join('') + '</div>' +
       legende([['Rachid', CP[0]], ['Wassyl', CP[1]], ['Sans conseiller', CP[2]]], 1) + et.map(function (e) { var x = [nb(e.e, 'Rachid'), nb(e.e, 'Wassyl'), nb(e.e, '*')], t = x[0] + x[1] + x[2]; var pt = [[x[0], CP[0], 'Rachid'], [x[1], CP[1], 'Wassyl']].concat(x[2] ? [[x[2], CP[2], 'Sans conseiller']] : []); return '<div class="d-row' + (t ? '' : ' vide') + '"' + bulle(e.e, pt) + '><span>' + esc(e.e) + '</span>' + (t ? seg(pt, mp) : '<span class="d-pc"></span>') + '<b>' + t + '</b>' + (t ? detail(pt.map(function (p) { return [p[0], p[1], p[2] === 'Sans conseiller' ? 'À attribuer' : p[2]]; })) : '') + '</div>'; }).join('') + '</div></section>';
@@ -524,22 +546,37 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   }
   function dessiner() {
     if (!D) return; var M = moisListe(); if (M.indexOf(etat.mois) < 0) etat.mois = M[M.length - 1];
-    var js = listeJours(etat.mois), nm = nomMois(etat.mois), ouvert = !!document.querySelector('#d-mw details[open]');
-    $('#d-per').innerHTML = M.map(function (m) { var n = nomMois(m); return '<button type="button" data-mois="' + m + '" aria-pressed="' + (m === etat.mois) + '">' + n.charAt(0).toUpperCase() + (M.length > 2 ? n.slice(1).replace(/ (\d+)$/, '<span class="d-pc"> $1</span>') : n.slice(1)) + '</button>'; }).join('');
+    var p = perDe(etat.per || etat.mois), ouvert = !!document.querySelector('#d-mw details[open]');
+    $('#d-per').innerHTML = M.map(function (m) { var n = nomMois(m); return '<button type="button" data-mois="' + m + '" aria-pressed="' + (!etat.per && m === etat.mois) + '">' + n.charAt(0).toUpperCase() + n.slice(1).replace(/ (\d+)$/, '<span class="d-pc"> $1</span>') + '</button>'; }).join('');
     var bm = $('#d-per [aria-pressed=true]'); if (bm) $('#d-per').scrollLeft = bm.offsetLeft - 60;
-    $('#d-quand').textContent = 'Du 1er au ' + js[js.length - 1].slice(8) * 1 + ' ' + nm.split(' ')[0] + (etat.mois === auj().slice(0, 7) ? ', aujourd’hui compris' : '');
-    charts = []; courbes = []; eco(); $('#d-direct').innerHTML = direct(); $('#d-page').innerHTML = page(calc(etat.mois));
+    $('#d-quand').textContent = 'Du ' + jm(p.a) + ' au ' + jm(p.b) + (p.b === auj() ? ', aujourd’hui compris' : '');
+    $('#d-pbt').textContent = !etat.per ? 'Période' : etat.per.n ? etat.per.n + ' jours' : p.a === p.b ? jm(p.a) : jm(p.a) + '–' + jm(p.b); $('#d-pbt').setAttribute('aria-pressed', !!etat.per); $('#d-bm').textContent = etat.per ? 'Période' : 'Le mois';
+    document.querySelectorAll('[data-nj]').forEach(function (x) { x.setAttribute('aria-pressed', !!etat.per && etat.per.n === +x.dataset.nj); });
+    charts = []; courbes = []; eco(); $('#d-direct').innerHTML = direct(); $('#d-page').innerHTML = page(calc(etat.per || etat.mois));
     var b = $('#d-mw'); if (b) { b.innerHTML = mw(); if (ouvert) b.querySelector('details').open = true; }
     charts.forEach(tracer); courbes.forEach(tracerCourbe);
   }
   $('.d').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    if (b.dataset.mois) { etat.mois = b.dataset.mois; rendre(); }
+    if (b.dataset.mois) { etat.mois = b.dataset.mois; etat.per = null; volet(false); rendre(); }
+    else if (b.id === 'd-pbt') volet($('#d-pop').hidden);
+    else if (b.dataset.nj) { etat.per = { n: +b.dataset.nj }; volet(false); rendre(); }
+    else if (b.id === 'd-ok') {
+      var x = $('#d-du').value, y = $('#d-au').value, f = auj(); if (!x && !y) return; x = x || y; y = y || x; if (x > y) { var z = x; x = y; y = z; }
+      var borne = function (j) { return j < DEBUT ? DEBUT : j > f ? f : j; }; etat.per = { a: borne(x), b: borne(y) }; volet(false); rendre();
+    }
     else if (b.dataset.aller) { var c = document.getElementById(b.dataset.aller); if (c) c.scrollIntoView(); else window.scrollTo(0, 0); situer(); } // saut direct : une mise à jour pendant un défilement animé l'interromprait
     else if (b.dataset.gra) { etat.gra = b.dataset.gra; rendre(); }
     else if (b.dataset.pipe) { etat.pipe = b.dataset.pipe; rendre(); }
     else if (b.id === 'd-comme') { comme = !comme; b.textContent = comme ? 'Revenir à la vue MorningWay' : 'Voir comme Rachid'; $('#d-mw').hidden = comme; }
   });
+  // Choix de la période : s'ouvre par-dessus la page, avec les dates affichées en ce moment.
+  function volet(ouvrir) {
+    if (ouvrir) { var p = perDe(etat.per || etat.mois); $('#d-du').value = p.a; $('#d-au').value = p.b; $('#d-du').max = $('#d-au').max = auj(); }
+    $('#d-pop').hidden = !ouvrir; $('#d-pbt').setAttribute('aria-expanded', ouvrir);
+  }
+  document.addEventListener('pointerdown', function (ev) { if (!ev.target.closest('.d-mois')) volet(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') volet(false); });
   // Raccourci du bas : allume la partie en cours de lecture.
   function situer() {
     var act = 'haut'; document.querySelectorAll('.d-bas [data-aller]').forEach(function (b) { var c = document.getElementById(b.dataset.aller); if (c && c.getBoundingClientRect().top < window.innerHeight * .4) act = b.dataset.aller; });
@@ -616,9 +653,10 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     }).then(function (plain) { afficher(JSON.parse(new TextDecoder().decode(plain))); });
   }
   function afficher(bundle) {
-    root.replaceChildren(document.getElementById('mw-page').content.cloneNode(true));
+    // Le script est retiré avant l'insertion : sinon le navigateur l'exécute, puis nous une seconde fois.
+    var frag = document.getElementById('mw-page').content.cloneNode(true), s = frag.querySelector('script'), code = s.textContent; s.remove(); root.replaceChildren(frag);
     root.querySelectorAll(bundle.vue === 'client' ? '[data-vue="agence"]' : '[data-vue="client"]').forEach(function (n) { n.remove(); });
-    var s = root.querySelector('script'), code = s.textContent; s.remove(); (new Function(code))();
+    (new Function(code))();
     document.getElementById('mw-foot').hidden = false;
     document.getElementById('mw-maj').textContent = 'Page publiée le ' + bundle.publie;
     D = { jeux: bundle.datasets, vu: bundle.publieIso }; appliquer(bundle.flux);
